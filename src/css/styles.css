@@ -16,6 +16,14 @@
   box-sizing: border-box;
 }
 
+[hidden] { display: none !important; }
+button:disabled { opacity: 0.55; cursor: wait; }
+.exchange-card, .mobile-card { margin-top: 24px; }
+.backup-file { margin-top: 18px; }
+#connection-status { padding: 12px; border-radius: 8px; background: #dbeafe; overflow-wrap: anywhere; }
+#connection-status.error { background: #fee2e2; color: #991b1b; }
+#migration-status, #exchange-status, #account-email { margin-top: 16px; overflow-wrap: anywhere; }
+
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;

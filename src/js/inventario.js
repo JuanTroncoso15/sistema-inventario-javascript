@@ -20,6 +20,12 @@
   }
 
   function validateProduct(data, products, currentId = null) {
+    if (!data || typeof data !== 'object' || typeof data.nombre !== 'string' || data.nombre.trim().length > 80 || (data.categoria != null && (typeof data.categoria !== 'string' || data.categoria.trim().length > 50))) {
+      throw new Error('Nombre (máximo 80) y categoría (máximo 50) deben ser texto.');
+    }
+    if (!['string', 'number'].includes(typeof data.precio) || String(data.precio).trim() === '' || !['string', 'number'].includes(typeof data.cantidad) || String(data.cantidad).trim() === '') {
+      throw new Error('Precio y cantidad son obligatorios.');
+    }
     const name = normalizeText(data.nombre);
     const rawPrice = parseNumber(data.precio);
     const rawQuantity = parseNumber(data.cantidad);
@@ -32,14 +38,17 @@
       throw new Error('Ya existe un producto con ese nombre.');
     }
 
-    if (!Number.isFinite(rawPrice) || rawPrice < 0) {
+    if (!Number.isFinite(rawPrice) || rawPrice < 0 || rawPrice > 1000000000) {
       throw new Error('El precio debe ser un número válido y no negativo.');
     }
 
-    if (!Number.isFinite(rawQuantity) || rawQuantity < 0) {
+    if (!Number.isSafeInteger(rawQuantity) || rawQuantity < 0 || rawQuantity > 1000000000) {
       throw new Error('La cantidad debe ser un número válido y no negativa.');
     }
 
+    if (data.fechaRegistro && (!/^\d{4}-\d{2}-\d{2}$/.test(data.fechaRegistro) || !Number.isFinite(Date.parse(data.fechaRegistro)) || new Date(data.fechaRegistro).toISOString().slice(0, 10) !== data.fechaRegistro)) {
+      throw new Error('Fecha de registro inválida.');
+    }
     return {
       nombre: name,
       categoria: normalizeText(data.categoria) || 'General',

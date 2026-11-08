@@ -1,0 +1,10 @@
+const assert = require('node:assert/strict');
+const pkg = require('../package.json');
+const lock = require('../package-lock.json');
+assert.equal(pkg.version, lock.version);
+assert.equal(pkg.version, lock.packages[''].version);
+assert.deepEqual(pkg.engines, lock.packages[''].engines);
+assert.equal(Object.keys(pkg.dependencies || {}).length, 0, 'Revisar instalación si se agregan dependencias.');
+assert.equal(Object.keys(pkg.devDependencies || {}).length, 0);
+assert.equal(Object.keys(lock.packages).length, 1);
+console.log('package.json y lockfile coherentes; cero dependencias externas.');

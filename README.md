@@ -1,71 +1,89 @@
-# Sistema de Inventario Básico con JavaScript
+﻿# Sistema de Inventario — Segunda entrega
 
-## Descripción
+Aplicación de Desarrollo Móvil Integral con HTML5, CSS3, JavaScript y **Node.js 24**. Usa HTTP/HTTPS nativo, API REST real, SQLite (`node:sqlite`) y sesiones de servidor. No requiere instalar Express ni otros paquetes.
 
-Este proyecto corresponde a la primera semana de la actividad académica de preparación del entorno para desarrollo e integración continua. Consiste en una aplicación web sencilla para gestionar un inventario, con almacenamiento local en el navegador y pruebas automatizadas en Node.js.
+## Ejecutar
 
-## Objetivo
-
-Permitir registrar productos, consultar el estado del inventario, editar registros, eliminar elementos, buscar artículos y calcular el valor total disponible en el almacén.
-
-## Tecnologías utilizadas
-
-- JavaScript
-- HTML5
-- CSS3
-- Node.js
-- Git
-- GitHub
-- GitHub Actions
-
-## Requisitos
-
-- Node.js 20 o superior
-- npm
-- Un navegador moderno
-
-## Instalación
-
-1. Clona o descarga este repositorio.
-2. Accede a la carpeta del proyecto:
-   ```bash
-   cd sistema-inventario-javascript
-   ```
-3. Instala las dependencias:
-   ```bash
-   npm install
-   ```
-
-## Ejecución local
-
-```bash
-npm start
+```powershell
+node --version
+node server.js
 ```
 
-Luego abre la dirección local indicada por `http-server`, normalmente en `http://localhost:8080`.
+Abrir **http://localhost:8080**. Registrar una cuenta con correo válido y contraseña de 12 a 128 caracteres. No hay usuarios ni contraseñas predeterminadas. El servidor escucha únicamente en el equipo local de forma predeterminada.
 
-## Pruebas automatizadas
+También puedes usar `npm.cmd start` en PowerShell. `npm.cmd` evita el bloqueo de `npm.ps1` sin modificar la política de ejecución. No es necesario ejecutar `npm install`.
 
-```bash
-npm test
+## Funcionalidades
+
+- Registro, inicio y cierre de sesión; inventario privado por cuenta.
+- CRUD persistente en SQLite, búsqueda por nombre/categoría, estadísticas y alertas de pocas existencias.
+- Validaciones compartidas en cliente y servidor; contraseñas con scrypt, cookies HttpOnly y CSRF.
+- Importación explícita de localStorage y archivos JSON, con transacción y detección de reintentos. La copia local original permanece intacta.
+- Respaldo descargable de los datos locales del navegador.
+- Valor del inventario en USD mediante consulta real a Frankfurter; tasa y fecha visibles.
+- Estados de carga, éxito, inventario vacío, error y desconexión.
+- PWA con manifiesto, iconos y service worker. Se prepara como aplicación instalable; la instalación física debe verificarse en el teléfono.
+
+## Conservar los datos de la primera entrega
+
+1. Abre el mismo navegador y origen que usabas antes: normalmente `http://localhost:8080`. Cambiar a `127.0.0.1`, HTTPS u otro puerto cambia el almacenamiento local.
+2. Inicia sesión y descarga **Respaldo local JSON**.
+3. Pulsa **Importar copia local a esta cuenta**. Se asignan nuevos IDs de servidor; se mantienen nombre, categoría, precio, cantidad y fecha válida.
+4. Comprueba los registros. Repetir el mismo respaldo no duplica registros importados.
+5. Para otro origen/dispositivo, usa **Importar respaldo JSON a esta cuenta** con el archivo descargado.
+
+Un conflicto de nombres o dato inválido cancela todo el lote, sin sobrescribir ni borrar. Revisa una copia del JSON y vuelve a intentar. Máximo 500 productos por lote y 250 KB en el selector de archivos. Las nuevas operaciones se guardan en el servidor, no en localStorage.
+
+## Verificación
+
+```powershell
+npm.cmd run check
+npm.cmd test
+node scripts/check-package.js
+npm.cmd run test:external
+npm.cmd run mobile:package
 ```
 
-## Verificación de sintaxis
+`test` no necesita Internet: conserva las 8 pruebas originales y añade 15 (23 en total). Los dobles del proveedor solo se usan en pruebas y están identificados. `test:external` sí consulta Frankfurter mediante la API local con una cuenta temporal en memoria. No imprime credenciales. La disponibilidad de un tercero puede causar fallos en esa comprobación.
 
-```bash
-npm run check
-```
+Verificación opcional en Chrome instalado: `node scripts/browser-check.js` (configura `CHROME_PATH` si no está en la ubicación predeterminada de Windows). Usa Chrome sin ventana visible con una cuenta temporal y SQLite en memoria; genera capturas y resultados en `artifacts/browser-qa/`. Los perfiles temporales quedan en esa carpeta ignorada por Git. La prueba consulta Frankfurter real y requiere Internet; no forma parte de la suite determinista de CI.
 
-## Repositorio en GitHub
+## Base de datos y configuración
 
-Repositorio oficial del proyecto:
+La primera ejecución crea `data/inventario.sqlite`; queda excluida de Git junto a sesiones, respaldos SQLite y certificados. No la borres para reiniciar la aplicación. Para respaldar, detén el servidor con Ctrl+C y copia la carpeta `data` a una ubicación privada. No subas ese respaldo a GitHub.
 
-https://github.com/JuanTroncoso15/sistema-inventario-javascript
+Variables opcionales de entorno (Node no carga archivos `.env` automáticamente):
 
-## Integración continua
+| Variable | Uso |
+| --- | --- |
+| `PORT` | Puerto; predeterminado 8080 |
+| `HOST` | Interfaz de escucha; predeterminada `127.0.0.1` |
+| `DB_PATH` | Ruta privada del archivo SQLite |
+| `TLS_CERT_PATH`, `TLS_KEY_PATH` | Certificado y clave PEM para HTTPS nativo; se requieren ambos |
+| `COOKIE_SECURE=true` | Cookies Secure cuando HTTPS termina en un proxy confiable |
+| `NODE_ENV=production` | Exige TLS nativo o configuración de cookie Secure para proxy HTTPS |
 
-El workflow de GitHub Actions valida la sintaxis y ejecuta las pruebas en cada push y pull request. La validación fue ejecutada correctamente en GitHub Actions.
+No incluyas valores de claves, contraseñas o cookies en capturas o comandos compartidos.
 
-## Autor
+## Versión móvil
 
-Proyecto académico desarrollado para la actividad de preparación del entorno de desarrollo e integración continua.
+La rúbrica acepta una **PWA instalada**. Se eligió esta opción para reutilizar el proyecto sin instalar dependencias. `npm.cmd run mobile:package` prepara `artifacts/mobile-pwa/`, ejecutable con Node.js 24. Es un paquete de servidor y PWA, no un APK. El teléfono necesita HTTPS confiable y acceso al servidor, o conexión local por USB con herramientas Android ya disponibles. Ver [procedimiento móvil](docs/version-movil.md).
+
+No se ha realizado ni se afirma una instalación física desde esta sesión. La web responsiva por sí sola no demuestra una aplicación instalada.
+
+## Documentación de entrega
+
+- [Documento técnico y API REST](docs/segunda-entrega.md)
+- [Versión móvil y evidencias de instalación](docs/version-movil.md)
+- [Diagnóstico de npm ECONNRESET](docs/diagnostico-npm.md)
+- [Guion en inglés, 5 a 8 minutos](docs/demo-script-en.md)
+- [Matriz de validación y evidencias pendientes](docs/resultados-y-evidencias.md)
+- [Documento de la primera entrega, conservado](docs/entregable-semana-1.md)
+
+## Integración continua y Git
+
+GitHub Actions configura Node.js 24 en Linux y Windows, verifica sintaxis y lockfile, ejecuta pruebas sin instalar dependencias y genera un artefacto PWA sin datos privados. La ejecución remota del workflow actualizado está pendiente de un push autorizado.
+
+Rama de trabajo: `entrega-2`. Respaldo anterior: `respaldo-entrega-1`. No se ha hecho push ni publicación.
+
+Repositorio: https://github.com/JuanTroncoso15/sistema-inventario-javascript

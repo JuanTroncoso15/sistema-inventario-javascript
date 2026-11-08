@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sistema de Inventario</title>
     <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#1d4ed8" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
   </head>
   <body>
     <header class="topbar">
@@ -17,12 +20,41 @@
     </header>
 
     <main class="container app-shell">
+      <p id="connection-status" role="status" aria-live="polite">Comprobando sesión…</p>
+      <section id="auth-panel" class="card form-card">
+        <h2>Acceso al inventario</h2>
+        <p>Cada cuenta tiene su propio inventario. La copia local anterior se conserva.</p>
+        <form id="auth-form" method="post" action="/api/auth/login">
+          <div class="grid-form">
+            <label>Correo electrónico<input name="email" type="email" maxlength="254" autocomplete="username" required /></label>
+            <label>Contraseña (12 a 128 caracteres)<input name="password" type="password" minlength="12" maxlength="128" autocomplete="current-password" required /></label>
+          </div>
+          <div class="form-actions">
+            <button class="primary-btn" type="submit" value="login" disabled>Iniciar sesión</button>
+            <button class="secondary-btn" type="submit" value="register" disabled>Crear cuenta</button>
+          </div>
+        </form>
+      </section>
+      <section id="account-panel" class="card form-card" hidden>
+        <p id="account-email"></p>
+        <div class="form-actions">
+          <button id="reload-products" class="secondary-btn">Actualizar inventario</button>
+          <button id="logout" class="secondary-btn">Cerrar sesión</button>
+        </div>
+        <p id="migration-status"></p>
+        <button id="export-local" class="secondary-btn">Descargar respaldo local JSON</button>
+        <button id="import-local" class="secondary-btn" hidden>Importar copia local a esta cuenta</button>
+        <label class="backup-file">Importar respaldo JSON a esta cuenta
+          <input id="import-file" type="file" accept="application/json,.json" />
+        </label>
+      </section>
+      <div id="inventory-panel" hidden>
       <section class="card form-card">
         <div class="section-header">
           <h2>Registrar producto</h2>
         </div>
 
-        <form id="product-form">
+        <form id="product-form" method="post" action="/api/products">
           <div class="grid-form">
             <label>
               <span>Nombre</span>
@@ -36,12 +68,12 @@
 
             <label>
               <span>Precio</span>
-              <input id="product-price" name="precio" type="number" min="0" step="0.01" placeholder="0.00" required />
+              <input id="product-price" name="precio" type="number" min="0" max="1000000000" step="0.01" placeholder="0.00" required />
             </label>
 
             <label>
               <span>Cantidad disponible</span>
-              <input id="product-quantity" name="cantidad" type="number" min="0" step="1" placeholder="0" required />
+              <input id="product-quantity" name="cantidad" type="number" min="0" max="1000000000" step="1" placeholder="0" required />
             </label>
           </div>
 
@@ -95,12 +127,27 @@
           </table>
         </div>
       </section>
+      <section class="card exchange-card">
+        <h2>Valor de referencia en USD</h2>
+        <p>Consulta una tasa diaria real de Frankfurter. Los precios del inventario siguen expresados en MXN.</p>
+        <button id="exchange-refresh" class="secondary-btn">Consultar tasa MXN → USD</button>
+        <p id="exchange-status" role="status">Todavía no se ha consultado una tasa.</p>
+      </section>
+      </div>
+      <section class="card mobile-card">
+        <h2>Instalar en el dispositivo</h2>
+        <p>En Android usa Chrome → Instalar aplicación; en iOS usa Safari → Compartir → Añadir a pantalla de inicio. Se requiere HTTPS en el teléfono. El inventario necesita conexión al servidor.</p>
+        <button id="install-app" class="secondary-btn" hidden>Instalar aplicación</button>
+        <p id="install-status" role="status"></p>
+      </section>
     </main>
 
     <div id="toast" class="toast" aria-live="polite"></div>
 
     <script src="./js/inventario.js"></script>
     <script src="./js/storage.js"></script>
+    <script src="./js/api.js"></script>
     <script src="./js/app.js"></script>
+    <script src="./js/mobile.js"></script>
   </body>
 </html>

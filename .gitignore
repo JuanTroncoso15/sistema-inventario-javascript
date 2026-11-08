@@ -3,3 +3,61 @@ coverage/
 .DS_Store
 npm-debug.log*
 *.log
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+.env
+.env.*
+!.env.example
+.npm-cache/
+artifacts/
+certs/
+*.key
+*.pem
+*.pfx
+
+# Bases SQLite y respaldos locales
+*.sqlite3
+*.sqlite3-*
+*.sqlite-journal
+*.db-*
+*.sqlite.bak
+*.sqlite3.bak
+*.db.bak
+inventario-local-respaldo*.json
+
+# Credenciales y sesiones locales
+.npmrc
+.netrc
+.aws/
+credentials.json
+secrets.json
+*.p12
+sessions/
+.sessions/
+*.session
+*.session.json
+cookies*.json
+cookies*.txt
+storage-state*.json
+storageState*.json
+auth-state*.json
+
+# Perfiles del navegador y archivos temporales
+chrome-profile*/
+chrome-user-data/
+browser-profile*/
+user-data-dir/
+User Data/
+Default/
+Profile */
+tmp/
+temp/
+.tmp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~

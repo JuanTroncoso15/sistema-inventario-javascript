@@ -9,7 +9,7 @@ const scryptAsync = promisify(scrypt);
 const derive = (password, salt, length) => scryptAsync(password, salt, length, { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 });
 const digest = value => createHash('sha256').update(value).digest('hex');
 class ApiError extends Error { constructor(status, message) { super(message); this.status = status; } }
-function createApp({ dbPath = process.env.DB_PATH || path.join(__dirname, 'data/inventario.sqlite'), fetchImpl = fetch, sessionMs = 28800000 } = {}) {
+function createApp({ dbPath = process.env.DB_PATH || path.join(__dirname, 'data/inventario.sqlite'), fetchImpl = fetch, sessionMs = 28800000, cacheStatic = process.env.NODE_ENV === 'production', logger = entry => { if(process.env.NODE_ENV === 'production') console.log(JSON.stringify(entry)); } } = {}) {
   if (dbPath !== ':memory:') fs.mkdirSync(path.dirname(dbPath), { recursive: true });
   const db = new DatabaseSync(dbPath);
   db.exec(`PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;
@@ -43,7 +43,20 @@ function createApp({ dbPath = process.env.DB_PATH || path.join(__dirname, 'data/
   if (process.env.NODE_ENV === 'production' && process.env.COOKIE_SECURE !== 'true' && !process.env.TLS_CERT_PATH) throw new Error('Producción requiere HTTPS y cookies Secure.');
   const transport = process.env.TLS_CERT_PATH ? require('node:https') : http;
   const tlsOptions = process.env.TLS_CERT_PATH ? { cert: fs.readFileSync(process.env.TLS_CERT_PATH), key: fs.readFileSync(process.env.TLS_KEY_PATH) } : {};
+  const started=performance.now();
+  const staticCache=new Map();
+  const metrics={requests:0,errors:0,statuses:{},totalMs:0};
   const server=transport.createServer(tlsOptions,async(req,res)=>{
+    const requestStart=performance.now();
+    let route='unknown';
+    res.once('finish',()=>{
+      const durationMs=performance.now()-requestStart;
+      metrics.requests++;metrics.totalMs+=durationMs;
+      metrics.statuses[res.statusCode]=(metrics.statuses[res.statusCode]||0)+1;
+      if(res.statusCode>=500) metrics.errors++;
+      // Solo categorías constantes: nunca URL, correo, cuerpo, IP ni cabeceras.
+      try { logger({event:'http',route,method:['GET','HEAD','POST','PUT','DELETE','OPTIONS'].includes(req.method)?req.method:'OTHER',status:res.statusCode,durationMs:Number(durationMs.toFixed(3))}); } catch { /* El logger no interrumpe respuestas. */ }
+    });
     res.setHeader('X-Content-Type-Options','nosniff'); res.setHeader('Referrer-Policy','same-origin');
     res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
     const json=(status,v)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(v));};
@@ -52,12 +65,23 @@ function createApp({ dbPath = process.env.DB_PATH || path.join(__dirname, 'data/
     const cookie=(token,age)=>res.setHeader('Set-Cookie',`inventory_session=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${age}${secure?'; Secure':''}`);
     try {
       const url=new URL(req.url,'http://localhost');
+      route=url.pathname==='/health'?'health':url.pathname.startsWith('/api/auth/')?'auth':url.pathname.startsWith('/api/products')?'products':url.pathname==='/api/exchange-rate'?'exchange':'static';
+      if(url.pathname==='/health') {
+        if(!['GET','HEAD'].includes(req.method)) throw new ApiError(405,'Método no permitido.');
+        try { db.prepare('SELECT 1').get(); } catch { return json(503,{status:'unavailable'}); }
+        return json(200,{status:'ok',version:require('./package.json').version,uptimeSeconds:Math.floor((performance.now()-started)/1000)});
+      }
       if(!url.pathname.startsWith('/api/')) {
         if(!['GET','HEAD'].includes(req.method)) throw new ApiError(405,'Método no permitido.');
         const root=path.join(__dirname,'src'); const file=path.resolve(root,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));
         if(!file.startsWith(root+path.sep)) throw new ApiError(403,'Acceso denegado.');
         const types={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.svg':'image/svg+xml'};
-        const content=await fs.promises.readFile(file).catch(()=>{throw new ApiError(404,'Archivo no encontrado.');});
+        let content=staticCache.get(file);
+        if(!content) {
+          content=await fs.promises.readFile(file).catch(()=>{throw new ApiError(404,'Archivo no encontrado.');});
+          // El conjunto público es pequeño; límite global de 2 MiB por proceso.
+          if(cacheStatic && [...staticCache.values()].reduce((n,v)=>n+v.length,0)+content.length<=2097152) staticCache.set(file,content);
+        }
         res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});res.end(req.method==='HEAD'?undefined:content);return;
       }
       const write=!['GET','HEAD'].includes(req.method);
@@ -116,7 +140,7 @@ function createApp({ dbPath = process.env.DB_PATH || path.join(__dirname, 'data/
       throw new ApiError(404,'Ruta no encontrada.');
     } catch(e) {json(e.status||500,{error:e.status?e.message:'Error interno del servidor.'});}
   });
-  server.requestTimeout=15000;server.once('close',()=>db.close());return {server,db};
+  server.requestTimeout=15000;server.once('close',()=>db.close());return {server,db,metrics};
 }
 if(require.main===module) {const {server}=createApp();server.listen(process.env.PORT||8080,process.env.HOST||'127.0.0.1',()=>console.log(`Inventario: ${process.env.TLS_CERT_PATH?'https':'http'}://localhost:${process.env.PORT||8080}`));for(const signal of ['SIGINT','SIGTERM']) process.on(signal,()=>server.close());}
 module.exports={createApp};

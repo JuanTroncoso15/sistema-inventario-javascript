@@ -1,62 +1,67 @@
 {
-  "date": "2026-11-29T06:35:09.132Z",
+  "date": "2026-11-29T06:44:51.545Z",
   "engine": "Chrome Page.printToPDF",
   "format": "A4, encabezados, tablas, márgenes, numeración",
   "documents": [
     {
       "file": "00-diagnostico-inicial.pdf",
-      "bytes": 76124,
-      "pages": 2
+      "bytes": 78323,
+      "pages": 3
     },
     {
       "file": "01-entrega-semana-1.pdf",
-      "bytes": 67938,
-      "pages": 1
+      "bytes": 70334,
+      "pages": 2
     },
     {
       "file": "02-entrega-semana-2.pdf",
-      "bytes": 61131,
-      "pages": 1
+      "bytes": 64128,
+      "pages": 2
     },
     {
       "file": "03-entrega-semana-3.pdf",
-      "bytes": 59776,
+      "bytes": 59980,
       "pages": 2
     },
     {
       "file": "04-documento-final.pdf",
-      "bytes": 75524,
+      "bytes": 76308,
       "pages": 3
     },
     {
       "file": "05-guion-video-ingles.pdf",
-      "bytes": 95659,
+      "bytes": 96017,
       "pages": 7
     },
     {
       "file": "06-lista-de-evidencias.pdf",
-      "bytes": 76475,
+      "bytes": 77553,
       "pages": 2
     },
     {
       "file": "07-manual-de-despliegue.pdf",
-      "bytes": 83381,
-      "pages": 2
+      "bytes": 86648,
+      "pages": 3
     },
     {
       "file": "08-resultados-y-comparaciones.pdf",
-      "bytes": 93562,
+      "bytes": 95059,
       "pages": 2
     },
     {
       "file": "09-estado-de-requisitos.pdf",
-      "bytes": 93911,
+      "bytes": 101843,
       "pages": 3
     },
     {
       "file": "10-informe-codex.pdf",
-      "bytes": 78053,
-      "pages": 2
+      "bytes": 67676,
+      "pages": 3
+    },
+    {
+      "file": "11-revision-y-publicacion.pdf",
+      "bytes": 110127,
+      "pages": 5
     }
   ]
 }

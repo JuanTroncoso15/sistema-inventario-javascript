@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-29T06:33:59.171Z",
+  "lighthouseVersion": "13.6.0",
+  "url": "http://127.0.0.1:61361/",
+  "scope": "Pantalla pública local sin sesión; una ejecución móvil simulada, no evaluación de CRUD autenticado",
+  "categories": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 0.96,
+    "seo": 0.9
+  },
+  "metrics": {
+    "first-contentful-paint": {
+      "value": 1251.5113,
+      "unit": "millisecond"
+    },
+    "largest-contentful-paint": {
+      "value": 1251.5113,
+      "unit": "millisecond"
+    },
+    "speed-index": {
+      "value": 1251.5113,
+      "unit": "millisecond"
+    },
+    "total-blocking-time": {
+      "value": 0,
+      "unit": "millisecond"
+    },
+    "cumulative-layout-shift": {
+      "value": 0.0009493887663001591,
+      "unit": "unitless"
+    }
+  },
+  "warnings": [],
+  "runtimeError": null
+}

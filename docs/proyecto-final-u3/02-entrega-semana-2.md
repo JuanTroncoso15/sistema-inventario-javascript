@@ -1,5 +1,11 @@
 # Semana 2: liberación y despliegue
 
+## Estado vigente de la revisión
+
+Continué la revisión sin reescribir historial. Ahora uso producto 2.1.0, CI reproducible, Chrome operativo, Lighthouse real y PDF maquetados. La rama de error contiene commits consecutivos de fallo y corrección. El detalle y los comandos están en 11-revision-y-publicacion.md; los estados actuales están en 09. Conservo a continuación el registro inicial como evidencia histórica.
+
+## Registro inicial conservado
+
 Preparé 1.0.0 en package.json y package-lock.json. Mi base decía 2.0.0: conservo su historia y explico que esta numeración corresponde a la entrega académica; debo acordarla antes de integrar a main. Preparé CHANGELOG.md y una etiqueta local v1.0.0-u3, sin release pública.
 
 Preparé render.yaml con Node 24.21.0, health, HOST=0.0.0.0, PORT asignado por Render y SQLite en /var/data/inventario.sqlite. El disco conserva también WAL/SHM. Uso NODE_ENV=production y COOKIE_SECURE=true porque Render termina HTTPS. No debo exponer directamente el proceso HTTP fuera de ese proxy confiable.

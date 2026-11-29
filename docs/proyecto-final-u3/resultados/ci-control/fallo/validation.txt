@@ -1,0 +1,23 @@
+
+=== publicación: salida 0 ===
+{
+  "status": "ok",
+  "trackedFiles": 76,
+  "historicalBlobs": 112,
+  "ignoredProbes": 6,
+  "scope": "archivos Git e historial local; patrones conocidos, sin garantía exhaustiva"
+}
+
+=== lockfile: salida 0 ===
+package.json y lockfile coherentes; cero dependencias externas.
+
+=== sintaxis: salida 1 ===
+<PROYECTO>\scripts\smoke.js:17
+const falloIntegracionControlado = ;
+                                   ^
+
+SyntaxError: Unexpected token ';'
+    at wrapSafe (node:internal/modules/cjs/loader:1861:18)
+    at checkSyntax (node:internal/main/check_syntax:88:3)
+
+Node.js v24.21.0

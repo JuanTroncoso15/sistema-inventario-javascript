@@ -17,7 +17,7 @@ Identifiqué dos oportunidades reales:
 
 Las mediciones finales incluyen monitoreo y caché. Los resultados dependen de JIT, antivirus y actividad del equipo: no prueban un SLA ni aíslan causalidad rigurosamente.
 
-No encontré k6 ni pandoc en PATH. Chrome falló dos veces con CDP timeout: Page.enable; probé además Edge y conservé su salida actual en resultados/navegador.txt. No inventé puntuación Lighthouse, capturas ni validación visual. El documento 08 explica cómo completar esas mediciones.
+No encontré k6 ni pandoc en PATH; la carga nativa sigue siendo válida. El fallo inicial de Chrome/Edge está registrado en resultados/navegador.txt. En la revisión lo resolví ejecutando Chrome fuera del sandbox de esta sesión, sin cambiar políticas ni desactivar seguridad. La prueba real del navegador pasó y generó tres capturas. Lighthouse 13.6.0 auditó la pantalla pública local: rendimiento 100, accesibilidad 100, buenas prácticas 96 y SEO 90. Conservo alcance e informes en 11. Los PDF se generan ahora con Chrome.
 
 [CAPTURA S3-01: health y logs sanitizados].
 

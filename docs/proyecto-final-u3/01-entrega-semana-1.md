@@ -1,5 +1,11 @@
 # Semana 1: entorno e integración continua
 
+## Estado vigente de la revisión
+
+Continué la revisión sin reescribir historial. Ahora uso producto 2.1.0, CI reproducible, Chrome operativo, Lighthouse real y PDF maquetados. La rama de error contiene commits consecutivos de fallo y corrección. El detalle y los comandos están en 11-revision-y-publicacion.md; los estados actuales están en 09. Conservo a continuación el registro inicial como evidencia histórica.
+
+## Registro inicial conservado
+
 Mi Sistema de Inventario resuelve la dificultad de llevar existencias en listas dispersas. Mi objetivo general es administrar productos privados con datos persistentes, validaciones y un proceso reproducible de integración. Uso HTML5, CSS3, JavaScript, Node 24, SQLite, Git, GitHub Actions y VS Code en Windows. Conservo la estructura, funcionalidades y diseño iniciales.
 
 Validé el entorno y las 23 pruebas originales antes de editar. El workflow existente se ejecuta ante push y pull_request en Linux y Windows con Node 24. Valida lockfile, sintaxis, pruebas, prepara PWA y conserva el artefacto. Añadí una comprobación HTTP de health, HTML, service worker, manifiesto e iconos. No necesita npm install porque no hay dependencias externas.

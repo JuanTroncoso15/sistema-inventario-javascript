@@ -36,3 +36,7 @@ Ejecuté `node scripts/load-local.js RUTA_JSON`. Para comparar de nuevo con la b
 Para medir carga visual, inicio `node server.js`, abro Chrome DevTools y guardo Network y Lighthouse en modo móvil, con la misma ventana, perfil, caché y condiciones antes/después. Registro fecha, URL, modo de red, dispositivo, caché fría/caliente y tres ejecuciones; guardo informes HTML/JSON. No afirmo que esas mediciones ya existan. El intento automatizado terminó en CDP timeout: Page.enable en Chrome y Edge.
 
 Para carga autenticada futura usaré una cuenta ficticia, límites razonables y un servicio local o de pruebas autorizado. Esta medición actual cubre recursos públicos, no concurrencia de scrypt ni CRUD bajo carga.
+
+## Revisión posterior del navegador
+
+Resolví CDP fuera del sandbox de la sesión sin cambiar políticas ni desactivar seguridad. Lighthouse 13.6.0 produjo resultados locales reales: performance: 100, accessibility: 100, best-practices: 96, seo: 90. Alcance: Pantalla pública local sin sesión; una ejecución móvil simulada, no evaluación de CRUD autenticado. Esta medición es distinta de la comparación HTTP anterior. Informes completos en artifacts/lighthouse/.

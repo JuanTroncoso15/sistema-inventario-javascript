@@ -24,3 +24,7 @@ Conservo resultados/antes.json y despues.json, error-controlado.txt, error-corre
 | VIDEO | 18-video.png | Grabación propia con cámara y pantalla |
 
 Necesito autorización previa para push, prueba remota y publicación. Ocultaré datos reales, cookies, contraseñas, claves y facturación. Usaré cuentas ficticias. Las salidas locales de sintaxis no equivalen a Actions remoto.
+
+## Evidencia nueva de revisión
+
+Ya generé inventario-desktop.png, inventario-mobile.png y error-conexion.png con Chrome real y datos ficticios. No equivalen a servicio público ni instalación física. Conservo navegador-exitoso.json y lighthouse-resumen.json en resultados/. Las salidas CI locales están en resultados/ci-control/. Las capturas remotas, del teléfono y del video siguen pendientes.

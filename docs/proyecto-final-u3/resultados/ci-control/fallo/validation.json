@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-29T06:36:17.440Z",
+  "node": "v24.21.0",
+  "platform": "win32",
+  "commit": "56dd46f0b4647246cc59d007fcef4eae1fdf1434",
+  "steps": [
+    {
+      "name": "publicación",
+      "exitCode": 0,
+      "durationMs": 740.18
+    },
+    {
+      "name": "lockfile",
+      "exitCode": 0,
+      "durationMs": 172.945
+    },
+    {
+      "name": "sintaxis",
+      "exitCode": 1,
+      "durationMs": 1630.314
+    }
+  ],
+  "success": false
+}

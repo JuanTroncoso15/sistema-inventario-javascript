@@ -12,7 +12,8 @@ for(const [name,args] of commands){
   const start=performance.now();
   const r=spawnSync(process.execPath,args,{cwd:root,encoding:'utf8',timeout:120000,windowsHide:true,env:{...process.env,NO_COLOR:'1'}});
   const output=(r.stdout||'')+(r.stderr||'')+(r.error?'\n'+r.error.message:'');
-  log+=`\n=== ${name}: salida ${r.status} ===\n${output}`;process.stdout.write(output);
+  const publicOutput=output.split(root).join('<PROYECTO>').split(root.replace(/\\/g,'/')).join('<PROYECTO>');
+  log+=`\n=== ${name}: salida ${r.status} ===\n${publicOutput}`;process.stdout.write(output);
   report.steps.push({name,exitCode:r.status,durationMs:Number((performance.now()-start).toFixed(3))});
   if(r.status!==0){process.exitCode=1;break;}
 }

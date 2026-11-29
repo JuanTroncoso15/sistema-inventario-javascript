@@ -21,7 +21,7 @@ Detengo los procesos que usen la base y copio data completa a una carpeta privad
 
 ## Publicación: requiere autorización
 
-1. Reviso diff, documentos y resultados. Acuerdo numeración porque la base anterior decía 2.0.0. Autorizo push de proyecto-final-u3 y etiqueta v1.0.0-u3; no se han enviado.
+1. Reviso diff, documentos y resultados. Acuerdo numeración porque la base anterior decía 2.0.0. Autorizo push de proyecto-final-u3 y etiqueta v2.1.0; no se han enviado.
 2. Compruebo Actions en Windows/Linux. Para la prueba negativa autorizo una rama separada, commit con error temporal y commit corrector. No integro ese fallo a producción.
 3. Conecto GitHub en mi cuenta Render y creo un Blueprint usando render.yaml. Reviso y autorizo costo de starter y disco 1 GiB antes de confirmar; crear el servicio ya puede desplegarlo.
 4. Verifico Node 24.21.0, HOST=0.0.0.0, NODE_ENV=production, COOKIE_SECURE=true, DB_PATH=/var/data/inventario.sqlite. Render asigna PORT y termina HTTPS; no configuro certificados locales.
@@ -32,12 +32,16 @@ Detengo los procesos que usen la base y copio data completa a una carpeta privad
 
 Render permite Node 24 y despliegue condicionado a CI. SQLite requiere [disco persistente](https://render.com/docs/disks) de pago y tiene interrupciones en deploy. El plan gratuito sin disco no conserva la base. Consulto [Node](https://render.com/docs/node-version), [Blueprint](https://render.com/docs/blueprint-spec), [deploy](https://render.com/docs/deploys) y [precios](https://render.com/pricing) antes de activar.
 
-## Actualización real 1.0.1
+## Actualización real 2.1.1 (hito académico 1.0.1)
 
-Después de validar 1.0.0 hago un cambio visible útil, actualizo package y lock a 1.0.1, agrego CHANGELOG y cambio CACHE en src/sw.js para renovar JS/CSS instalados. Ejecuto las validaciones y respaldo la base. Registro un commit significativo, publico con autorización y compruebo CI, deploy, versión en /health, cambio visible y producto testigo. La preparación local no demuestra esa actualización pública.
+Después de validar producto 2.1.0 hago un cambio visible útil, actualizo package y lock a 2.1.1, agrego CHANGELOG y cambio CACHE en src/sw.js para renovar JS/CSS instalados. Ejecuto las validaciones y respaldo la base. Registro un commit significativo, publico con autorización y compruebo CI, deploy, versión en /health, cambio visible y producto testigo. La preparación local no demuestra esa actualización pública.
 
 ## UptimeRobot y recuperación
 
 Creo un monitor HTTPS GET de /health, reviso frecuencia/costo del plan, configuro mi destinatario y espero historial real. Una prueba de caída solo se realiza en entorno autorizado. Reviso logs de Render por 5xx, 401/403 repetidos y duración elevada. Los contadores internos reinician; uso logs e historial externo para tendencias.
 
 Si falla CI corrijo con un nuevo commit. Si falla producción reviso health/logs y vuelvo al commit estable mediante el proveedor, verificando compatibilidad de datos. Esta entrega no incluye migraciones. No restauro indiscriminadamente snapshots de disco ni elimino la base.
+
+## Revisión vigente
+
+Uso producto 2.1.0 para continuar 2.0.0. Los hitos académicos 1.0.0/1.0.1 corresponden a producto 2.1.0/2.1.1; confirmaré la equivalencia con mi profesor. No enviaré la antigua etiqueta v1.0.0-u3. Los comandos exactos de push y espera de Actions están en 11-revision-y-publicacion.md. No se han ejecutado.

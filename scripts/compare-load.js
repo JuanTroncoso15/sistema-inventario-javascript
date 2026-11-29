@@ -19,4 +19,9 @@ text+='## Repetir y completar\n\nEjecuté `node scripts/load-local.js RUTA_JSON`
 text+='Para medir carga visual, inicio `node server.js`, abro Chrome DevTools y guardo Network y Lighthouse en modo móvil, con la misma ventana, perfil, caché y condiciones antes/después. Registro fecha, URL, modo de red, dispositivo, caché fría/caliente y tres ejecuciones; guardo informes HTML/JSON. No afirmo que esas mediciones ya existan. El intento automatizado terminó en CDP timeout: Page.enable en Chrome y Edge.\n\n';
 text+='Para carga autenticada futura usaré una cuenta ficticia, límites razonables y un servicio local o de pruebas autorizado. Esta medición actual cubre recursos públicos, no concurrencia de scrypt ni CRUD bajo carga.\n';
 fs.writeFileSync(root+'08-resultados-y-comparaciones.md',text);
+if(fs.existsSync(root+'resultados/lighthouse-resumen.json')){
+  const r=JSON.parse(fs.readFileSync(root+'resultados/lighthouse-resumen.json','utf8'));
+  const scores=Object.entries(r.categories).map(([k,v])=>`${k}: ${Math.round(v*100)}`).join(', ');
+  fs.appendFileSync(root+'08-resultados-y-comparaciones.md','\n## Revisión posterior del navegador\n\nResolví CDP fuera del sandbox de la sesión sin cambiar políticas ni desactivar seguridad. Lighthouse '+r.lighthouseVersion+' produjo resultados locales reales: '+scores+'. Alcance: '+r.scope+'. Esta medición es distinta de la comparación HTTP anterior. Informes completos en artifacts/lighthouse/.\n');
+}
 console.log(text);

@@ -19,7 +19,7 @@ Trabajé en Windows/VS Code con Node v24.21.0, SQLite integrado y cero dependenc
 
 ## 4. Repositorio y commits
 
-Mi repositorio es [sistema-inventario-javascript](https://github.com/JuanTroncoso15/sistema-inventario-javascript). Partí de bbf289d en entrega-2 y trabajé en proyecto-final-u3. Creé un bundle Git, copia privada de data e instantánea SQLite consistente antes de terminar los cambios. Hay ocho commits heredados; no los atribuyo todos a esta etapa. Registré cambios reales sin inventar historial. Véase resultados/git-final.txt.
+Mi repositorio es [sistema-inventario-javascript](https://github.com/JuanTroncoso15/sistema-inventario-javascript). Partí de bbf289d en entrega-2 y trabajé en proyecto-final-u3. Creé un bundle Git, copia privada de data e instantánea SQLite consistente antes de terminar los cambios. Hay ocho commits heredados; no los atribuyo todos a esta etapa. Registré cambios reales sin inventar historial. U3 supera ocho commits significativos; no afirmo que todos se realizaron durante una primera semana calendario. Debo validar su distribución con el profesor. Véase resultados/git-final.txt.
 
 [CAPTURA: S1-01, historial y pruebas].
 
@@ -33,9 +33,9 @@ En prueba-error-u3 agregué un archivo JavaScript temporal inválido. El validad
 
 ## 6. Liberación y despliegue continuo
 
-Preparé versión académica 1.0.0, lockfile, CHANGELOG y etiqueta local v1.0.0-u3. Mi base ya se llamaba 2.0.0: explico el cambio y debo acordar la numeración antes de integrar con main. render.yaml prepara un servicio Node con disco persistente, HTTPS en el proxy, cookies Secure y /health. checksPass condiciona despliegues a CI, con nuevas validaciones durante build. El disco requiere pago y evita pérdida de SQLite entre despliegues; una sola instancia implica interrupciones breves. Fuentes y procedimiento en 02 y 07.
+Preparé versión de producto 2.1.0, lockfile, CHANGELOG y etiqueta local v2.1.0. Continúo la base 2.0.0 sin retroceder. Los hitos académicos 1.0.0/1.0.1 corresponden a producto 2.1.0/futuro 2.1.1; confirmaré esa equivalencia con el profesor. Conservo la etiqueta académica anterior como historia y no la publicaré. render.yaml prepara un servicio Node con disco persistente, HTTPS en el proxy, cookies Secure y /health. checksPass condiciona despliegues a CI, con nuevas validaciones durante build. El disco requiere pago y evita pérdida de SQLite entre despliegues; una sola instancia implica interrupciones breves. Fuentes y procedimiento en 02 y 07.
 
-**Enlace público:** [PENDIENTE DE AUTORIZACIÓN Y DESPLIEGUE]. No publiqué ni contraté servicios. La prueba pública de registro, login, CRUD, búsquedas, estadísticas, persistencia y PWA sigue pendiente. Tampoco publiqué 1.0.1: dejé un procedimiento para un cambio real posterior con versión, CI y verificación del producto testigo.
+**Enlace público:** [PENDIENTE DE AUTORIZACIÓN Y DESPLIEGUE]. No publiqué ni contraté servicios. La prueba pública de registro, login, CRUD, búsquedas, estadísticas, persistencia y PWA sigue pendiente. Tampoco publiqué 2.1.1 (hito académico 1.0.1): dejé un procedimiento para un cambio real posterior con versión, CI y verificación del producto testigo.
 
 [CAPTURAS: S2-01 a S2-04, publicación y actualización pendientes].
 
@@ -49,11 +49,11 @@ Implementé health con consulta SQLite, versión y uptime; devuelve 503 ante fal
 
 Realicé cinco rondas de 300 solicitudes por escenario, diez concurrentes y 30 de calentamiento, en loopback y SQLite en memoria. Conservo todas las métricas reales. Identifiqué lecturas repetidas de archivos estáticos e implementé caché de producción limitada a 2 MiB. También identifiqué la carga de todos los productos al consultar uno individual; propongo una consulta SQL específica como mejora futura. La tabla con medias, p95, éxitos, fallos y porcentajes está en 08 y forma parte de esta entrega.
 
-Estas mediciones son exploratorias del transporte HTTP; no equivalen a tiempo visual de carga, Lighthouse o comportamiento público. Chrome y Edge fallaron por timeout de CDP. No inventé capturas ni puntuaciones.
+Estas mediciones son exploratorias del transporte HTTP; no equivalen a tiempo visual de carga, Lighthouse o comportamiento público. Resolví el timeout al ejecutar Chrome fuera del sandbox de la sesión, sin cambiar políticas. La prueba real del navegador pasó. Lighthouse auditó una vez la pantalla pública local: rendimiento 100, accesibilidad 100, buenas prácticas 96 y SEO 90. FCP/LCP: 1251.511 ms; TBT: 0; CLS: 0.000949. Alcance e informes en 11.
 
 ## 9. Problemas encontrados y soluciones
 
-Usé npm.cmd ante la restricción de PowerShell; elevé solo las operaciones Git locales necesarias por protección de .git; documenté la discrepancia de versión; separé pruebas locales y remotas; usé carga nativa al no encontrar k6 y dejé validación visual pendiente ante el fallo de navegador. Conservo salidas y no modifico políticas del equipo ni borro datos para ocultar errores.
+Usé npm.cmd ante la restricción de PowerShell; elevé solo las operaciones Git locales necesarias por protección de .git; documenté la discrepancia de versión; separé pruebas locales y remotas; usé carga nativa al no encontrar k6 y resolví la ejecución del navegador fuera del aislamiento sin desactivar su seguridad. Conservo salidas y no modifico políticas del equipo ni borro datos para ocultar errores.
 
 ## 10. Conclusión personal
 

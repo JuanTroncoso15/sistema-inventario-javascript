@@ -1,0 +1,16 @@
+Instantanea local anterior al commit final de documentacion.
+
+b450904 Preparar liberación U3 con salud, monitoreo y caché estática
+44ebacf Verificar disponibilidad HTTP y recursos PWA en integración continua
+33fcd74 Documentar tres semanas U3 con mediciones reales, guion y PDF
+fb1c50f Preservar bytes de PDF entre Windows y Linux
+0a49569 Bloquear publicación accidental de respaldos y revisar secretos en Git
+25822c9 Unificar validación CI con permisos mínimos y evidencia de fallos
+43b8809 Continuar versión de producto 2.1.0 y separar hitos académicos
+d523643 Habilitar auditoría local Lighthouse y sesión Chrome aislada de datos reales
+3c9656d Maquetar documentos universitarios en PDF con tablas y paginación
+87e0861 Fijar acciones oficiales con runtime Node 24 por SHA verificable
+
+Commits controlados de prueba-error-u3 (sin integrar):
+56dd46f Demostrar detección CI con error de sintaxis controlado
+0e3d481 Corregir sintaxis y restaurar validación CI completa

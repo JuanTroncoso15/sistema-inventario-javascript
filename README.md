@@ -90,11 +90,15 @@ Repositorio: https://github.com/JuanTroncoso15/sistema-inventario-javascript
 
 ## Proyecto final U3
 
-La rama `proyecto-final-u3` prepara la versión académica 1.0.0 con 25 pruebas,
+La rama `proyecto-final-u3` prepara la versión de producto 2.1.0 con 25 pruebas,
 health, monitoreo, caché de producción y configuración persistente para Render.
 La información anterior describe la segunda entrega y se conserva como historial.
 Consulta el [documento final](docs/proyecto-final-u3/04-documento-final.md),
 la [matriz de requisitos](docs/proyecto-final-u3/09-estado-de-requisitos.md),
 el [manual de despliegue](docs/proyecto-final-u3/07-manual-de-despliegue.md)
 y el [informe de trabajo](docs/proyecto-final-u3/10-informe-codex.md).
-No se realizó push ni publicación. La numeración anterior 2.0.0 se explica en CHANGELOG.
+No se realizó push ni publicación. Continúo 2.0.0 con mejoras compatibles y documento
+los hitos académicos 1.0.0/1.0.1 en CHANGELOG.
+La [revisión vigente](docs/proyecto-final-u3/11-revision-y-publicacion.md) incluye
+comandos exactos de publicación, límites de privacidad y resultados Lighthouse reales.
+Ejecuta `npm.cmd run validate` para la misma secuencia usada por CI.

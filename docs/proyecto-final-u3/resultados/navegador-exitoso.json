@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29T06:28:23.693Z",
+  "browser": "Chrome headless real",
+  "checks": [
+    "registro",
+    "migración conserva copia local",
+    "alta",
+    "edición",
+    "búsqueda vacía",
+    "Frankfurter real",
+    "sin desbordamiento a 390px",
+    "manifest sin errores",
+    "service worker activo",
+    "error de conexión",
+    "shell abre sin conexión",
+    "recuperación y restauración de sesión",
+    "eliminación",
+    "logout"
+  ],
+  "screenshots": [
+    "inventario-desktop.png",
+    "inventario-mobile.png",
+    "error-conexion.png"
+  ],
+  "physicalMobileInstall": "pendiente"
+}

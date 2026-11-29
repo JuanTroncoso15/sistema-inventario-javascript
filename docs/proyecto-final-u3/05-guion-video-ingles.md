@@ -42,7 +42,7 @@ I also tested an intentional syntax error on a separate local branch. The valida
 
 Show: CHANGELOG.md, package files, render.yaml, .env.example, and deployment manual. If available, show the authorized deployment record.
 
-For this course, I prepared version one point zero point zero. The older project used version two point zero point zero, so I documented this difference. I must agree on the final version numbers before merging this academic branch into the main branch.
+I prepared product version two point one point zero. This continues the older version two point zero point zero. Initial release and update remain academic milestones. I documented their mapping to the product versions and will confirm it with my teacher.
 
 I prepared Render as the deployment platform. The configuration sets the Node version and starts the existing server. The port comes from an environment variable. Render provides HTTPS, and the application uses secure session cookies.
 
@@ -80,7 +80,7 @@ For performance, I used a local Node script with fictional conditions and an in-
 
 The result files include average latency, the ninety-fifth percentile, elapsed time, and failures. The ninety-fifth percentile tells me the response time below which about ninety-five percent of requests finished. It helps me see slower requests that an average can hide.
 
-These are HTTP measurements. They do not measure the full visual loading process. The browser automation timed out, so I do not report a Lighthouse score. I kept this limitation visible in my documents.
+These are HTTP measurements. They do not measure the full visual loading process. Browser automation now works outside the session sandbox, without changing security policies. Lighthouse measured the local public screen: performance and accessibility scored one hundred, best practices ninety-six, and search optimization ninety. This is one simulated mobile run, not a public service guarantee.
 
 ### 9:00–10:30 — Improvements, results, and conclusion
 
@@ -126,7 +126,7 @@ Probé un error de sintaxis intencional en una rama local separada. El validador
 
 ### 4:00–5:30
 
-Para la materia preparé 1.0.0. El proyecto anterior usaba 2.0.0, así que documenté la diferencia. Debo acordar la numeración antes de integrar esta rama académica con main.
+Preparé producto 2.1.0 para continuar el anterior 2.0.0. La liberación inicial y la actualización son hitos académicos. Documenté su equivalencia con las versiones del producto y la confirmaré con el profesor.
 
 Preparé Render. La configuración fija Node e inicia el servidor existente. El puerto llega por una variable. Render proporciona HTTPS y la aplicación usa cookies seguras.
 
@@ -156,7 +156,7 @@ Medí rendimiento con un script Node local, condiciones ficticias y base en memo
 
 Los archivos incluyen latencia media, percentil 95, tiempo total y fallos. El percentil 95 indica el tiempo bajo el que terminó aproximadamente el 95% de solicitudes; permite observar respuestas lentas que la media puede ocultar.
 
-Estas mediciones son HTTP y no carga visual completa. El navegador automatizado agotó el tiempo de espera; por eso no reporto una puntuación Lighthouse. Mantengo visible esa limitación.
+Estas mediciones son HTTP y no carga visual completa. El navegador funciona fuera del sandbox de la sesión, sin cambiar políticas de seguridad. Lighthouse midió la pantalla pública local: rendimiento y accesibilidad 100, buenas prácticas 96 y SEO 90. Es una ejecución móvil simulada, no garantía del servicio público.
 
 ### 9:00–10:30
 

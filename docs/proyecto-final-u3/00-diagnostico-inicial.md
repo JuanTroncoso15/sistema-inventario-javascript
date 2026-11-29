@@ -1,5 +1,11 @@
 # Diagnóstico inicial — 29 de noviembre de 2026
 
+## Estado vigente de la revisión
+
+Continué la revisión sin reescribir historial. Ahora uso producto 2.1.0, CI reproducible, Chrome operativo, Lighthouse real y PDF maquetados. La rama de error contiene commits consecutivos de fallo y corrección. El detalle y los comandos están en 11-revision-y-publicacion.md; los estados actuales están en 09. Conservo a continuación el registro inicial como evidencia histórica.
+
+## Registro inicial conservado
+
 Analicé el Sistema de Inventario de [JuanTroncoso15/sistema-inventario-javascript](https://github.com/JuanTroncoso15/sistema-inventario-javascript). Partí de entrega-2, commit bbf289d, sin cambios locales. Encontré también main, respaldo-entrega-1 y referencias locales origin. No hice fetch ni afirmo que estas referencias representen el estado remoto actual.
 
 Mi entorno tiene Node v24.21.0 y SQLite integrado mediante node:sqlite. No hay dependencias npm externas. PowerShell bloquea npm.ps1; usé npm.cmd sin modificar su política. Antes de editar ejecuté 23 pruebas: 23 exitosas, cero fallos; pasó también la validación de sintaxis.

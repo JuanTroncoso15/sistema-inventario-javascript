@@ -87,3 +87,14 @@ GitHub Actions configura Node.js 24 en Linux y Windows, verifica sintaxis y lock
 Rama de trabajo: `entrega-2`. Respaldo anterior: `respaldo-entrega-1`. No se ha hecho push ni publicación.
 
 Repositorio: https://github.com/JuanTroncoso15/sistema-inventario-javascript
+
+## Proyecto final U3
+
+La rama `proyecto-final-u3` prepara la versión académica 1.0.0 con 25 pruebas,
+health, monitoreo, caché de producción y configuración persistente para Render.
+La información anterior describe la segunda entrega y se conserva como historial.
+Consulta el [documento final](docs/proyecto-final-u3/04-documento-final.md),
+la [matriz de requisitos](docs/proyecto-final-u3/09-estado-de-requisitos.md),
+el [manual de despliegue](docs/proyecto-final-u3/07-manual-de-despliegue.md)
+y el [informe de trabajo](docs/proyecto-final-u3/10-informe-codex.md).
+No se realizó push ni publicación. La numeración anterior 2.0.0 se explica en CHANGELOG.

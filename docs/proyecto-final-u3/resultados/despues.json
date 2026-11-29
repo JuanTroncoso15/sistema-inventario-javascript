@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-29T06:11:48.017Z",
+  "node": "v24.21.0",
+  "platform": "win32",
+  "concurrency": 10,
+  "warmup": 30,
+  "routes": [
+    "/",
+    "/css/styles.css",
+    "/js/app.js"
+  ],
+  "runs": [
+    {
+      "requests": 300,
+      "failed": 0,
+      "meanMs": 14.523878999999997,
+      "p95Ms": 24.124500000000012,
+      "elapsedMs": 441.0655
+    },
+    {
+      "requests": 300,
+      "failed": 0,
+      "meanMs": 11.143605,
+      "p95Ms": 15.792299999999955,
+      "elapsedMs": 337.46080000000006
+    },
+    {
+      "requests": 300,
+      "failed": 0,
+      "meanMs": 9.321985999999994,
+      "p95Ms": 12.785100000000057,
+      "elapsedMs": 281.25430000000006
+    },
+    {
+      "requests": 300,
+      "failed": 0,
+      "meanMs": 7.411895333333326,
+      "p95Ms": 8.904700000000048,
+      "elapsedMs": 224.0847000000001
+    },
+    {
+      "requests": 300,
+      "failed": 0,
+      "meanMs": 7.055397666666655,
+      "p95Ms": 12.008199999999988,
+      "elapsedMs": 212.817
+    }
+  ]
+}

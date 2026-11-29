@@ -1,0 +1,25 @@
+Instant?nea local antes del commit que incorpora la documentaci?n y esta evidencia. No representa GitHub remoto.
+
+ M README.md
+?? docs/proyecto-final-u3/
+?? scripts/compare-load.js
+?? scripts/export-u3-pdf.js
+
+  entrega-2                bbf289d Completar segunda entrega del sistema de inventario
+  main                     eb7a3fa Actualizar documentación final
+* proyecto-final-u3        44ebacf Verificar disponibilidad HTTP y recursos PWA en integración continua
+  prueba-error-u3          b450904 Preparar liberación U3 con salud, monitoreo y caché estática
+  respaldo-entrega-1       eb7a3fa Actualizar documentación final
+  remotes/origin/entrega-2 bbf289d Completar segunda entrega del sistema de inventario
+  remotes/origin/main      eb7a3fa Actualizar documentación final
+
+44ebacf Verificar disponibilidad HTTP y recursos PWA en integración continua
+b450904 Preparar liberación U3 con salud, monitoreo y caché estática
+bbf289d Completar segunda entrega del sistema de inventario
+eb7a3fa Actualizar documentación final
+fdd4a65 Corregir lockfile para CI
+21f8382 Configurar GitHub Actions y documentación
+cd950bd Implementar pruebas automatizadas del inventario
+ef73ec8 Agregar edición eliminación y búsqueda de productos
+2e2ce70 Implementar registro y almacenamiento de productos
+75b85c7 Inicializar proyecto y estructura de carpetas

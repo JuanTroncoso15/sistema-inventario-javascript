@@ -1,0 +1,122 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [4 0 R 6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 3225 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+(# Informe de trabajo local) Tj
+T* () Tj
+T* (Completé la implementación local y preparé las tres semanas. No he publicado, hecho push ni) Tj
+T* (contratado servicios. La entrega pública sigue pendiente de autorización, validación remota,) Tj
+T* (capturas y grabación.) Tj
+T* () Tj
+T* (## Cambios y archivos) Tj
+T* () Tj
+T* (Modifiqué server.js para health, uptime, métricas internas, logs sanitizados y caché estática) Tj
+T* (de producción limitada. Modifiqué package.json y package-lock.json a la versión académica) Tj
+T* (1.0.0; agregué comandos de carga/navegador. Actualicé CI con smoke HTTP y README con enlaces) Tj
+T* (U3.) Tj
+T* () Tj
+T* (Creé .env.example, render.yaml, CHANGELOG.md, tests/monitoring.test.js y scripts/load-local.js,) Tj
+T* (smoke.js, compare-load.js y export-u3-pdf.js. No cambié el diseño ni archivos de src. No migré) Tj
+T* (ni eliminé datos originales.) Tj
+T* () Tj
+T* (Creé los documentos 00 a 10 de docs/proyecto-final-u3, resultados reales en resultados/,) Tj
+T* (espacio para capturas en evidencias/ y PDF textuales en pdf/. El documento 05 contiene guion) Tj
+T* (inglés, tiempos, instrucciones de pantalla/cámara y traducción independiente. Los PDF conservan) Tj
+T* (texto Markdown visible y paginación sencilla; los editables mantienen el formato completo.) Tj
+T* () Tj
+T* (## Resultados reales) Tj
+T* () Tj
+T* (- Inicial: 23 pruebas exitosas y sintaxis válida, antes de modificar la aplicación.) Tj
+T* (- Final: 25 pruebas exitosas, cero fallos; lockfile, sintaxis, smoke HTTP y paquete PWA) Tj
+T* (correctos.) Tj
+T* (- Error controlado local: código 1; corrección: código 0, sin error intencional en rama final.) Tj
+T* (- Carga: 1500 solicitudes medidas por escenario, cero fallos en ambos; media 21.862 a 9.891 ms) Tj
+T* (y promedio de p95 por ronda 34.027 a 14.723 ms.) Tj
+T* (- Son mediciones locales exploratorias, no garantía de rendimiento público ni medición visual.) Tj
+T* (- Chrome y Edge: CDP timeout: Page.enable. Sin puntuación Lighthouse inventada ni instalación) Tj
+T* (física acreditada.) Tj
+T* () Tj
+T* (Conservo salidas en resultados/. El detalle de métricas y limitaciones está en 08; los estados) Tj
+T* (por requisito están en 09. El historial real se consulta en resultados/git-final.txt, sin) Tj
+T* (simular ocho commits nuevos de esta etapa.) Tj
+T* () Tj
+T* (## Ejecutar) Tj
+T* () Tj
+T* (```powershell) Tj
+T* (npm.cmd run check) Tj
+T* (npm.cmd test) Tj
+T* (node scripts/smoke.js) Tj
+T* (npm.cmd start) Tj
+T* (```) Tj
+T* () Tj
+T* (Abro http://localhost:8080 con Node 24. No necesito instalar dependencias. Para medir otra vez) Tj
+T* (uso `node scripts/load-local.js artifacts/nueva-medicion.json`; no sobrescribo los JSON de) Tj
+T* (evidencia. Para regenerar comparación uso `node scripts/compare-load.js`; para PDF `node) Tj
+T* (scripts/export-u3-pdf.js`.) Tj
+T* () Tj
+T* (## Acciones manuales y autorización necesaria) Tj
+T* () Tj
+T* (Debo completar nombre, universidad, docente y grupo; revisar el documento y ensayar el video.) Tj
+T* (La lista exacta de 18 grupos de capturas está en 06. Debo autorizar push de rama/etiqueta,) Tj
+T* (prueba remota de fallo y corrección y publicación Render con costo de servicio/disco revisado.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1175 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+(No presupongo esa autorización.) Tj
+T* () Tj
+T* (Después de publicar debo verificar URL, cookies, registro/login, CRUD, búsquedas, estadísticas,) Tj
+T* (aislamiento, persistencia tras reinicio y PWA instalada. Solo entonces realizaré un cambio real) Tj
+T* (a 1.0.1 y comprobaré el nuevo despliegue. Debo crear UptimeRobot en mi cuenta, esperar) Tj
+T* (historial y completar DevTools/Lighthouse manuales. El manual 07 explica cada paso y) Tj
+T* (recuperación sin borrar datos.) Tj
+T* () Tj
+T* (## Respaldos locales privados) Tj
+T* () Tj
+T* (artifacts/respaldo-antes-u3.bundle, artifacts/respaldo-data-u3/data/ y) Tj
+T* (snapshot-consistente.sqlite dentro de esa misma carpeta. Están ignorados por Git. Conservaré) Tj
+T* (estos archivos en privado: contienen historia o datos reales, no son material para publicar.) Tj
+T* () Tj
+T* (## Commits) Tj
+T* () Tj
+T* (El primer commit nuevo es b450904: preparación de liberación, health, monitoreo y caché. Los) Tj
+T* (commits posteriores de CI y documentación figuran en resultados/git-final.txt. La etiqueta) Tj
+T* (local v1.0.0-u3 corresponde a la preparación final, sin release pública.) Tj
+T* () Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000216 00000 n 
+0000000342 00000 n 
+0000003619 00000 n 
+0000003745 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+4972
+%%EOF

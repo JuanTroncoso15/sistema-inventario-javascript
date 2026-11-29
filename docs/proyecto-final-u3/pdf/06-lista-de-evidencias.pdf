@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [4 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2083 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+(# Lista exacta de evidencias) Tj
+T* () Tj
+T* (Conservo resultados/antes.json y despues.json, error-controlado.txt, error-corregido.txt,) Tj
+T* (verificacion-final.txt, navegador.txt y git-final.txt. No reutilizo capturas antiguas de) Tj
+T* (artifacts como evidencia actual. Guardaré las siguientes capturas manuales en evidencias/:) Tj
+T* () Tj
+T* (| ID | Archivo sugerido | Qué debo mostrar |) Tj
+T* (|---|---|---|) Tj
+T* (| S1-01 | 01-git-pruebas.png | Rama, historial y resumen de 25 pruebas |) Tj
+T* (| S1-02 | 02-ci-exitoso.png | URL Actions, commit y ambos jobs verdes |) Tj
+T* (| S1-03a | 03-ci-error.png | Actions fallido y error de sintaxis |) Tj
+T* (| S1-03b | 04-ci-corregido.png | Nuevo commit y Actions corregido |) Tj
+T* (| S2-01 | 05-render.png | Servicio, commit y health aprobado |) Tj
+T* (| S2-02a | 06-acceso.png | Acceso y sesión ficticia iniciada |) Tj
+T* (| S2-02b | 07-crud.png | Producto ficticio creado y editado |) Tj
+T* (| S2-02c | 08-busqueda-estadisticas.png | Búsqueda, totales y alertas |) Tj
+T* (| S2-02d | 09-eliminacion.png | Eliminación de otro producto ficticio |) Tj
+T* (| S2-03a | 10-persistencia.png | Mismo producto antes/después de reinicio y deploy |) Tj
+T* (| S2-03b | 11-version-101.png | Commit, deploy y health de 1.0.1 |) Tj
+T* (| S2-04 | 12-pwa.png | Icono en teléfono y ventana independiente |) Tj
+T* (| S3-01 | 13-health-logs.png | Health y líneas JSON sin secretos |) Tj
+T* (| S3-02 | 14-uptimerobot.png | URL, historial y tiempos reales |) Tj
+T* (| S3-03a | 15-lighthouse.png | Informe con fecha, URL y modo |) Tj
+T* (| S3-03b | 16-devtools.png | Network con carga, solicitudes y caché |) Tj
+T* (| S3-04 | 17-comparacion.png | Tabla 08 y JSON originales |) Tj
+T* (| VIDEO | 18-video.png | Grabación propia con cámara y pantalla |) Tj
+T* () Tj
+T* (Necesito autorización previa para push, prueba remota y publicación. Ocultaré datos reales,) Tj
+T* (cookies, contraseñas, claves y facturación. Usaré cuentas ficticias. Las salidas locales de) Tj
+T* (sintaxis no equivalen a Actions remoto.) Tj
+T* () Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000210 00000 n 
+0000000336 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2471
+%%EOF

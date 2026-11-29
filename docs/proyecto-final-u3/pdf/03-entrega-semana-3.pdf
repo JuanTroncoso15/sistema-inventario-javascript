@@ -1,0 +1,79 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [4 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2850 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+(# Semana 3: monitoreo y rendimiento) Tj
+T* () Tj
+T* (Agregué /health sin autenticación y con Cache-Control no-store. Consulta SQLite y responde 200) Tj
+T* (con estado, versión y uptime, o 503 si falla la consulta. No publica cuentas ni rutas de disco.) Tj
+T* () Tj
+T* (En producción registro JSON por solicitud finalizada con categoría de ruta, método, estado y) Tj
+T* (duración. No registro URL cruda, query, IP, cuerpos, correos, cookies, tokens ni contraseñas.) Tj
+T* (Los contadores internos acumulan solicitudes, estados, tiempo total y errores 5xx; reinician) Tj
+T* (con el proceso y no son un endpoint público. Con los logs puedo revisar 401/403 repetidos, 5xx) Tj
+T* (y duraciones inesperadas. No es una auditoría de usuarios.) Tj
+T* () Tj
+T* (Preparé UptimeRobot mediante instrucciones: crearé un monitor HTTPS GET de) Tj
+T* (https://DOMINIO/health, verificaré respuesta 200, elegiré el intervalo disponible en mi plan y) Tj
+T* (configuraré alertas a mi correo. Revisaré costo y frecuencia en el panel antes de contratar. No) Tj
+T* (hay un monitor ni historial remoto creado desde esta sesión.) Tj
+T* () Tj
+T* (## Mediciones reales y oportunidades) Tj
+T* () Tj
+T* (Usé scripts/load-local.js, basado en Node: diez solicitudes concurrentes, 30 de calentamiento y) Tj
+T* (cinco rondas de 300. Utiliza una instancia propia en loopback y SQLite en memoria, sin datos) Tj
+T* (reales. Conservo JSON antes/después y la comparación en 08. Mido HTTP con consumo completo de) Tj
+T* (respuesta, no carga visual ni LCP.) Tj
+T* () Tj
+T* (Identifiqué dos oportunidades reales:) Tj
+T* () Tj
+T* (1. Cada petición estática volvía a leer el archivo. Implementé caché de producción limitada a 2) Tj
+T* (MiB por proceso; se renueva al reiniciar/desplegar. En desarrollo sigo leyendo cambios. No) Tj
+T* (almaceno health ni API.) Tj
+T* (2. Consultar un producto individual carga todos los productos del usuario y busca en memoria.) Tj
+T* (Propongo SQL parametrizado por user_id e id y reutilización de sentencias; falta medir) Tj
+T* (inventarios grandes antes de implementar esta segunda mejora.) Tj
+T* () Tj
+T* (Las mediciones finales incluyen monitoreo y caché. Los resultados dependen de JIT, antivirus y) Tj
+T* (actividad del equipo: no prueban un SLA ni aíslan causalidad rigurosamente.) Tj
+T* () Tj
+T* (No encontré k6 ni pandoc en PATH. Chrome falló dos veces con CDP timeout: Page.enable; probé) Tj
+T* (además Edge y conservé su salida actual en resultados/navegador.txt. No inventé puntuación) Tj
+T* (Lighthouse, capturas ni validación visual. El documento 08 explica cómo completar esas) Tj
+T* (mediciones.) Tj
+T* () Tj
+T* ([CAPTURA S3-01: health y logs sanitizados].) Tj
+T* () Tj
+T* ([CAPTURA S3-02: UptimeRobot con historial real].) Tj
+T* () Tj
+T* ([CAPTURA S3-03: Lighthouse y DevTools con fecha y entorno].) Tj
+T* () Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000210 00000 n 
+0000000336 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+3238
+%%EOF

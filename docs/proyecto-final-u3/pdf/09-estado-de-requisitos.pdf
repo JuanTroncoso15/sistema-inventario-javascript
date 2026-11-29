@@ -1,0 +1,107 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [4 0 R 6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 3918 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+(# Estado de requisitos) Tj
+T* () Tj
+T* (Clasifico completado como evidencia técnica disponible, pendiente como trabajo manual todavía) Tj
+T* (no realizado, bloqueado como herramienta fallida y requiere autorización como acción externa) Tj
+T* (expresamente restringida. No declaro terminada una entrega pública por tener configuración) Tj
+T* (local.) Tj
+T* () Tj
+T* (| Requisito | Estado | Evidencia / límite |) Tj
+T* (|---|---|---|) Tj
+T* (| Analizar archivos, dependencias, ramas e historial | completado | 00, ocho commits heredados) Tj
+T* (|) Tj
+T* (| Verificar funcionalidades antes de editar | completado | 23/23 iniciales; pruebas) Tj
+T* (API/interfaz; revisión visual separada |) Tj
+T* (| Reutilizar código y conservar diseño/datos | completado | diff, sin cambios a src ni datos) Tj
+T* (originales |) Tj
+T* (| Respaldo y rama independiente | completado | bundle, snapshot privado y proyecto-final-u3 |) Tj
+T* (| Definición, problemática, objetivos y estructura | completado | 00, 01 y 04 |) Tj
+T* (| Node 24, SQLite y configuración | completado | diagnóstico y pruebas SQLite |) Tj
+T* (| Ocho commits significativos | pendiente | ocho heredados, no ocho atribuibles inequívocamente) Tj
+T* (a esta etapa |) Tj
+T* (| Commits nuevos reales | completado | resultados/git-final.txt |) Tj
+T* (| CI Node24, sintaxis, pruebas, smoke y PWA | completado | .github/workflows/ci.yml;) Tj
+T* (verificacion-final.txt local |) Tj
+T* (| Ejecución remota CI exitosa | requiere autorización | push no realizado |) Tj
+T* (| Error reversible local y corrección | completado | rama prueba-error-u3; salidas código 1 y 0) Tj
+T* (|) Tj
+T* (| Error/corrección en Actions | requiere autorización | rama y commits remotos separados |) Tj
+T* (| Versión 1.0.0, lockfile y CHANGELOG | completado | discrepancia con base 2.0.0 declarada |) Tj
+T* (| Etiqueta local de preparación | completado | v1.0.0-u3; sin release externa |) Tj
+T* (| Compatibilidad y configuración Render | completado | render.yaml, .env.example, 02 y 07; sin) Tj
+T* (validación de cuenta remota |) Tj
+T* (| SQLite persistente, PORT, HTTPS y cookies | completado | preparación local; validación) Tj
+T* (pública pendiente |) Tj
+T* (| CD condicionado a CI | completado | checksPass y validaciones build; sin ejecución remota |) Tj
+T* (| Publicar o contratar Render | requiere autorización | sin servicios creados ni costos) Tj
+T* (aceptados |) Tj
+T* (| URL pública y validación funcional remota | requiere autorización | falta despliegue) Tj
+T* (autorizado |) Tj
+T* (| Actualización pública real 1.0.1 | requiere autorización | procedimiento 07; no simulada |) Tj
+T* (| Health, uptime, HTTP, estados, errores y duración | completado | server.js y dos pruebas de) Tj
+T* (monitoreo |) Tj
+T* (| Logs sin credenciales | completado | clasificación constante y prueba de redacción |) Tj
+T* (| Instrucciones UptimeRobot | completado | 03 y 07 |) Tj
+T* (| Monitor UptimeRobot real | pendiente | cuenta, destinatario e historial del usuario |) Tj
+T* (| Carga local concurrente y latencias | completado | antes/despues.json; 1500 solicitudes por) Tj
+T* (escenario |) Tj
+T* (| Carga visual/Lighthouse/DevTools | bloqueado | Chrome y Edge: timeout CDP Page.enable; manual) Tj
+T* (pendiente |) Tj
+T* (| k6 | bloqueado | no encontrado en PATH; carga alternativa nativa realizada |) Tj
+T* (| Dos oportunidades, mejora y comparación | completado | caché implementada y consulta) Tj
+T* (individual propuesta; 03 y 08 |) Tj
+T* (| Documentación editable en español y evidencias | completado | diez documentos; capturas) Tj
+T* (pendientes señaladas |) Tj
+T* (| PDF | completado | pdf/; exportación textual, sin maquetación Markdown avanzada |) Tj
+T* (| Guion inglés con tiempos y traducción | completado | 05; cámara y pantalla indicadas |) Tj
+T* (| Capturas, PWA física y grabación | pendiente | listado exacto 06; instalación real no) Tj
+T* (acreditada |) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 295 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+(| Push/publicación no autorizados | completado | no ejecutados |) Tj
+T* () Tj
+T* (La entrega final evaluable queda pendiente de evidencias externas, capturas y grabación. Los) Tj
+T* (porcentajes de la rúbrica no representan una calificación obtenida.) Tj
+T* () Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000216 00000 n 
+0000000342 00000 n 
+0000004312 00000 n 
+0000004438 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+4784
+%%EOF

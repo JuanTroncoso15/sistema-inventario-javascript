@@ -1,0 +1,117 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [4 0 R 6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 3445 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+(# Manual de ejecución y publicación) Tj
+T* () Tj
+T* (## Windows local) Tj
+T* () Tj
+T* (Uso Node 24 y PowerShell en la raíz:) Tj
+T* () Tj
+T* (```powershell) Tj
+T* (node --version) Tj
+T* (node scripts/check-package.js) Tj
+T* (npm.cmd run check) Tj
+T* (npm.cmd test) Tj
+T* (node scripts/smoke.js) Tj
+T* (npm.cmd start) Tj
+T* (```) Tj
+T* () Tj
+T* (Abro http://localhost:8080 y registro una cuenta con contraseña de 12 a 128 caracteres. No hay) Tj
+T* (credenciales predeterminadas. Detengo con Ctrl+C. No necesito npm install. Opcional: copio) Tj
+T* (.env.example a .env y ejecuto `node --env-file=.env server.js`. No publico .env ni data.) Tj
+T* () Tj
+T* (## Respaldo y recuperación) Tj
+T* () Tj
+T* (Detengo los procesos que usen la base y copio data completa a una carpeta privada. Con WAL) Tj
+T* (activo una copia aislada del archivo principal no garantiza consistencia: para respaldo online) Tj
+T* (uso backup de SQLite o VACUUM INTO. Para restaurar detengo el servicio, conservo otro respaldo) Tj
+T* (del estado actual y restauro en una carpeta nueva indicada por DB_PATH. No mezclo la base con) Tj
+T* (WAL/SHM de otra instantánea. Compruebo login y productos. No borro datos para reparar un) Tj
+T* (despliegue.) Tj
+T* () Tj
+T* (## Publicación: requiere autorización) Tj
+T* () Tj
+T* (1. Reviso diff, documentos y resultados. Acuerdo numeración porque la base anterior decía) Tj
+T* (2.0.0. Autorizo push de proyecto-final-u3 y etiqueta v1.0.0-u3; no se han enviado.) Tj
+T* (2. Compruebo Actions en Windows/Linux. Para la prueba negativa autorizo una rama separada,) Tj
+T* (commit con error temporal y commit corrector. No integro ese fallo a producción.) Tj
+T* (3. Conecto GitHub en mi cuenta Render y creo un Blueprint usando render.yaml. Reviso y autorizo) Tj
+T* (costo de starter y disco 1 GiB antes de confirmar; crear el servicio ya puede desplegarlo.) Tj
+T* (4. Verifico Node 24.21.0, HOST=0.0.0.0, NODE_ENV=production, COOKIE_SECURE=true,) Tj
+T* (DB_PATH=/var/data/inventario.sqlite. Render asigna PORT y termina HTTPS; no configuro) Tj
+T* (certificados locales.) Tj
+T* (5. Compruebo una sola instancia, disco /var/data, healthCheckPath /health y Auto-Deploy = After) Tj
+T* (CI Checks Pass. No fuerzo deploy si falla CI. El build repite validaciones.) Tj
+T* (6. Abro la URL HTTPS y /health; pruebo registro/login, CRUD, búsqueda, estadísticas, cookies) Tj
+T* (HttpOnly/Secure/SameSite y logout con datos ficticios.) Tj
+T* (7. Creo un producto testigo y verifico que sobreviva al reinicio y siguiente despliegue. Otra) Tj
+T* (cuenta no debe verlo. Instalo PWA, pruebo shell offline y mensaje de API desconectada.) Tj
+T* (8. Guardo URL y capturas de 06 sin secretos.) Tj
+T* () Tj
+T* (Render permite Node 24 y despliegue condicionado a CI. SQLite requiere [disco) Tj
+T* (persistente]\(https://render.com/docs/disks\) de pago y tiene interrupciones en deploy. El plan) Tj
+T* (gratuito sin disco no conserva la base. Consulto [Node]\(https://render.com/docs/node-version\),) Tj
+T* ([Blueprint]\(https://render.com/docs/blueprint-spec\), [deploy]\(https://render.com/docs/deploys\)) Tj
+T* (y [precios]\(https://render.com/pricing\) antes de activar.) Tj
+T* () Tj
+T* (## Actualización real 1.0.1) Tj
+T* () Tj
+T* (Después de validar 1.0.0 hago un cambio visible útil, actualizo package y lock a 1.0.1, agrego) Tj
+T* (CHANGELOG y cambio CACHE en src/sw.js para renovar JS/CSS instalados. Ejecuto las validaciones) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1007 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+(y respaldo la base. Registro un commit significativo, publico con autorización y compruebo CI,) Tj
+T* (deploy, versión en /health, cambio visible y producto testigo. La preparación local no) Tj
+T* (demuestra esa actualización pública.) Tj
+T* () Tj
+T* (## UptimeRobot y recuperación) Tj
+T* () Tj
+T* (Creo un monitor HTTPS GET de /health, reviso frecuencia/costo del plan, configuro mi) Tj
+T* (destinatario y espero historial real. Una prueba de caída solo se realiza en entorno) Tj
+T* (autorizado. Reviso logs de Render por 5xx, 401/403 repetidos y duración elevada. Los contadores) Tj
+T* (internos reinician; uso logs e historial externo para tendencias.) Tj
+T* () Tj
+T* (Si falla CI corrijo con un nuevo commit. Si falla producción reviso health/logs y vuelvo al) Tj
+T* (commit estable mediante el proveedor, verificando compatibilidad de datos. Esta entrega no) Tj
+T* (incluye migraciones. No restauro indiscriminadamente snapshots de disco ni elimino la base.) Tj
+T* () Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000216 00000 n 
+0000000342 00000 n 
+0000003839 00000 n 
+0000003965 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+5024
+%%EOF

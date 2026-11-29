@@ -1,0 +1,103 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [4 0 R 6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 3305 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+(# Resultados y comparación) Tj
+T* () Tj
+T* (Medí HTTP local con Node v24.21.0 en win32. Usé diez solicitudes concurrentes, 30 de) Tj
+T* (calentamiento y cinco rondas de 300 por escenario. Las rutas fueron /, /css/styles.css y) Tj
+T* (/js/app.js. Consumí el cuerpo completo de cada respuesta. SQLite fue en memoria y no usé datos) Tj
+T* (personales.) Tj
+T* () Tj
+T* (El escenario inicial corresponde a server.js de bbf289d; el final incorpora caché de producción) Tj
+T* (y monitoreo. Los archivos JSON contienen fechas UTC de captura; mi fecha de entrega en México) Tj
+T* (es 29 de noviembre de 2026.) Tj
+T* () Tj
+T* (| Métrica \(promedio de cinco rondas\) | Antes | Después | Reducción |) Tj
+T* (|---|---:|---:|---:|) Tj
+T* (| Latencia media \(ms\) | 21.862 | 9.891 | 54.75% |) Tj
+T* (| p95 por ronda \(ms\) | 34.027 | 14.723 | 56.73% |) Tj
+T* (| Tiempo de ronda \(ms\) | 661.496 | 299.336 | 54.75% |) Tj
+T* (| Solicitudes medidas | 1500 | 1500 | No aplica |) Tj
+T* (| Exitosas | 1500 | 1500 | No aplica |) Tj
+T* (| Fallidas | 0 | 0 | No aplica |) Tj
+T* () Tj
+T* (Uso \(antes - después\) / antes × 100. El promedio de cinco p95 no es el p95 global: no conservé) Tj
+T* (las muestras individuales. No calculo mejora porcentual de cero fallos.) Tj
+T* () Tj
+T* (## Detalle por ronda) Tj
+T* () Tj
+T* (| Ronda | Media antes | Media después | p95 antes | p95 después |) Tj
+T* (|---|---:|---:|---:|---:|) Tj
+T* (| 1 | 23.245 | 14.524 | 35.244 | 24.125 |) Tj
+T* (| 2 | 27.782 | 11.144 | 58.668 | 15.792 |) Tj
+T* (| 3 | 24.780 | 9.322 | 29.983 | 12.785 |) Tj
+T* (| 4 | 17.800 | 7.412 | 22.982 | 8.905 |) Tj
+T* (| 5 | 15.700 | 7.055 | 23.256 | 12.008 |) Tj
+T* () Tj
+T* (## Interpretación y límites) Tj
+T* () Tj
+T* (Observé menor latencia tras la caché. Son rondas cortas exploratorias: el JIT, antivirus y) Tj
+T* (otros procesos pueden influir. No controlé toda la actividad del equipo ni alterné escenarios) Tj
+T* (al azar. No atribuyo todo el porcentaje exclusivamente a la caché ni extrapolo a Render. No son) Tj
+T* (tiempos de renderizado, LCP o puntuaciones Lighthouse.) Tj
+T* () Tj
+T* (## Repetir y completar) Tj
+T* () Tj
+T* (Ejecuté `node scripts/load-local.js RUTA_JSON`. Para comparar de nuevo con la base debo usar) Tj
+T* (una copia aislada del commit bbf289d y el mismo script; no sobrescribir la rama final ni data.) Tj
+T* (El parámetro cacheStatic:true del script se ignora en la implementación inicial que no tenía) Tj
+T* (caché. La configuración final activa la caché de producción sin habilitar cookies HTTPS para) Tj
+T* (esta instancia HTTP en loopback.) Tj
+T* () Tj
+T* (Para medir carga visual, inicio `node server.js`, abro Chrome DevTools y guardo Network y) Tj
+T* (Lighthouse en modo móvil, con la misma ventana, perfil, caché y condiciones antes/después.) Tj
+T* (Registro fecha, URL, modo de red, dispositivo, caché fría/caliente y tres ejecuciones; guardo) Tj
+T* (informes HTML/JSON. No afirmo que esas mediciones ya existan. El intento automatizado terminó) Tj
+T* (en CDP timeout: Page.enable en Chrome y Edge.) Tj
+T* () Tj
+T* (Para carga autenticada futura usaré una cuenta ficticia, límites razonables y un servicio local) Tj
+T* (o de pruebas autorizado. Esta medición actual cubre recursos públicos, no concurrencia de) Tj
+T* (scrypt ni CRUD bajo carga.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 36 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+() Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000216 00000 n 
+0000000342 00000 n 
+0000003699 00000 n 
+0000003825 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3911
+%%EOF

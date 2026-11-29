@@ -1,0 +1,154 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [4 0 R 6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 3486 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+(# Proyecto final: Sistema de Inventario) Tj
+T* () Tj
+T* (**Materia:** Desarrollo, integración, liberación y monitoreo de software.  ) Tj
+T* (**Estudiante:** [MI NOMBRE COMPLETO]. **Carrera:** Tecnologías de la Información.  ) Tj
+T* (**Universidad, docente, grupo:** [COMPLETAR]. **Fecha:** 29 de noviembre de 2026.  ) Tj
+T* (**Estado:** implementación local y preparación; publicación pendiente.) Tj
+T* () Tj
+T* (## 1. Descripción general, problemática y objetivos) Tj
+T* () Tj
+T* (Mi proyecto es un inventario web que permite administrar productos mediante una cuenta) Tj
+T* (personal. Busco evitar listas dispersas, pérdidas de registros y errores al calcular) Tj
+T* (existencias. Mi objetivo general es integrar, liberar y supervisar una aplicación existente) Tj
+T* (mediante validaciones reproducibles. Mis objetivos específicos son conservar sus funciones,) Tj
+T* (automatizar comprobaciones, preparar una publicación persistente y medir una mejora real.) Tj
+T* () Tj
+T* (## 2. Funcionalidades y tecnologías) Tj
+T* () Tj
+T* (Conservo registro, inicio/cierre de sesión, CRUD privado, búsqueda, estadísticas, alertas de) Tj
+T* (pocas existencias, importación y API REST. Uso HTML5, CSS3, JavaScript, Node 24, SQLite, Git y) Tj
+T* (GitHub Actions. La PWA conserva el shell sin conexión; sus datos privados requieren servidor y) Tj
+T* (sesión. No afirmo instalación física realizada.) Tj
+T* () Tj
+T* (## 3. Entorno y estructura) Tj
+T* () Tj
+T* (Trabajé en Windows/VS Code con Node v24.21.0, SQLite integrado y cero dependencias externas.) Tj
+T* (Uso npm.cmd para evitar el bloqueo de npm.ps1 sin cambiar políticas. server.js contiene API y) Tj
+T* (persistencia; src contiene interfaz/PWA; tests contiene pruebas; scripts contiene) Tj
+T* (verificaciones; .github contiene CI; data es privada; docs contiene documentación. Detallo el) Tj
+T* (análisis en 00.) Tj
+T* () Tj
+T* (## 4. Repositorio y commits) Tj
+T* () Tj
+T* (Mi repositorio es) Tj
+T* ([sistema-inventario-javascript]\(https://github.com/JuanTroncoso15/sistema-inventario-javascript) Tj
+T* (\). Partí de bbf289d en entrega-2 y trabajé en proyecto-final-u3. Creé un bundle Git, copia) Tj
+T* (privada de data e instantánea SQLite consistente antes de terminar los cambios. Hay ocho) Tj
+T* (commits heredados; no los atribuyo todos a esta etapa. Registré cambios reales sin inventar) Tj
+T* (historial. Véase resultados/git-final.txt.) Tj
+T* () Tj
+T* ([CAPTURA: S1-01, historial y pruebas].) Tj
+T* () Tj
+T* (## 5. Integración continua y prueba de error) Tj
+T* () Tj
+T* (CI usa Node 24 en Linux/Windows, valida sintaxis y lockfile, ejecuta 25 pruebas, smoke HTTP y) Tj
+T* (empaqueta PWA ante push/PR. Antes de editar pasaron las 23 pruebas existentes. Al final pasaron) Tj
+T* (25 con cero fallos. La ejecución remota del workflow requiere push autorizado.) Tj
+T* () Tj
+T* (En prueba-error-u3 agregué un archivo JavaScript temporal inválido. El validador detectó el) Tj
+T* (error con código 1; después de eliminarlo pasó con 0. Guardé ambas salidas y regresé a la rama) Tj
+T* (final limpia de errores intencionales. No presento esta prueba local como Actions remoto.) Tj
+T* () Tj
+T* ([CAPTURAS: S1-02 y S1-03, CI remoto pendiente].) Tj
+T* () Tj
+T* (## 6. Liberación y despliegue continuo) Tj
+T* () Tj
+T* (Preparé versión académica 1.0.0, lockfile, CHANGELOG y etiqueta local v1.0.0-u3. Mi base ya se) Tj
+T* (llamaba 2.0.0: explico el cambio y debo acordar la numeración antes de integrar con main.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3276 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+(render.yaml prepara un servicio Node con disco persistente, HTTPS en el proxy, cookies Secure y) Tj
+T* (/health. checksPass condiciona despliegues a CI, con nuevas validaciones durante build. El) Tj
+T* (disco requiere pago y evita pérdida de SQLite entre despliegues; una sola instancia implica) Tj
+T* (interrupciones breves. Fuentes y procedimiento en 02 y 07.) Tj
+T* () Tj
+T* (**Enlace público:** [PENDIENTE DE AUTORIZACIÓN Y DESPLIEGUE]. No publiqué ni contraté) Tj
+T* (servicios. La prueba pública de registro, login, CRUD, búsquedas, estadísticas, persistencia y) Tj
+T* (PWA sigue pendiente. Tampoco publiqué 1.0.1: dejé un procedimiento para un cambio real) Tj
+T* (posterior con versión, CI y verificación del producto testigo.) Tj
+T* () Tj
+T* ([CAPTURAS: S2-01 a S2-04, publicación y actualización pendientes].) Tj
+T* () Tj
+T* (## 7. Monitoreo) Tj
+T* () Tj
+T* (Implementé health con consulta SQLite, versión y uptime; devuelve 503 ante fallo de base. En) Tj
+T* (producción emito logs JSON con categoría de ruta, método, estado y tiempo, excluyendo) Tj
+T* (credenciales y datos privados. Los contadores internos reinician por proceso. Preparé las) Tj
+T* (instrucciones para UptimeRobot; el monitor y su historial todavía requieren intervención del) Tj
+T* (usuario.) Tj
+T* () Tj
+T* ([CAPTURAS: S3-01 y S3-02].) Tj
+T* () Tj
+T* (## 8. Rendimiento y comparación) Tj
+T* () Tj
+T* (Realicé cinco rondas de 300 solicitudes por escenario, diez concurrentes y 30 de calentamiento,) Tj
+T* (en loopback y SQLite en memoria. Conservo todas las métricas reales. Identifiqué lecturas) Tj
+T* (repetidas de archivos estáticos e implementé caché de producción limitada a 2 MiB. También) Tj
+T* (identifiqué la carga de todos los productos al consultar uno individual; propongo una consulta) Tj
+T* (SQL específica como mejora futura. La tabla con medias, p95, éxitos, fallos y porcentajes está) Tj
+T* (en 08 y forma parte de esta entrega.) Tj
+T* () Tj
+T* (Estas mediciones son exploratorias del transporte HTTP; no equivalen a tiempo visual de carga,) Tj
+T* (Lighthouse o comportamiento público. Chrome y Edge fallaron por timeout de CDP. No inventé) Tj
+T* (capturas ni puntuaciones.) Tj
+T* () Tj
+T* (## 9. Problemas encontrados y soluciones) Tj
+T* () Tj
+T* (Usé npm.cmd ante la restricción de PowerShell; elevé solo las operaciones Git locales) Tj
+T* (necesarias por protección de .git; documenté la discrepancia de versión; separé pruebas locales) Tj
+T* (y remotas; usé carga nativa al no encontrar k6 y dejé validación visual pendiente ante el fallo) Tj
+T* (de navegador. Conservo salidas y no modifico políticas del equipo ni borro datos para ocultar) Tj
+T* (errores.) Tj
+T* () Tj
+T* (## 10. Conclusión personal) Tj
+T* () Tj
+T* (Aprendí que una aplicación funcional necesita también verificaciones reproducibles,) Tj
+T* (almacenamiento duradero y monitoreo. Logré ampliar la validación local y medir una mejora) Tj
+T* (conservando el sistema existente. Mi límite actual es la evidencia externa: debo autorizar) Tj
+T* (publicación, verificarla y grabar mi demostración antes de considerar completa la entrega) Tj
+T* (universitaria. La matriz 09 distingue lo completado de lo pendiente sin convertir preparación) Tj
+T* (en resultados públicos.) Tj
+T* () Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000216 00000 n 
+0000000342 00000 n 
+0000003880 00000 n 
+0000004006 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+7334
+%%EOF

@@ -1,0 +1,21 @@
+# Semana 1: entorno e integración continua
+
+Mi Sistema de Inventario resuelve la dificultad de llevar existencias en listas dispersas. Mi objetivo general es administrar productos privados con datos persistentes, validaciones y un proceso reproducible de integración. Uso HTML5, CSS3, JavaScript, Node 24, SQLite, Git, GitHub Actions y VS Code en Windows. Conservo la estructura, funcionalidades y diseño iniciales.
+
+Validé el entorno y las 23 pruebas originales antes de editar. El workflow existente se ejecuta ante push y pull_request en Linux y Windows con Node 24. Valida lockfile, sintaxis, pruebas, prepara PWA y conserva el artefacto. Añadí una comprobación HTTP de health, HTML, service worker, manifiesto e iconos. No necesita npm install porque no hay dependencias externas.
+
+Las pruebas también verifican dimensiones de iconos, manifiesto y exclusión de API privada del service worker. La instalación en un teléfono continúa pendiente.
+
+## Error reversible real
+
+En la rama local prueba-error-u3 agregué temporalmente scripts/error-controlado-u3.js con `const errorControlado = ;`. Ejecuté `node scripts/check.js`, el mismo validador de CI: salió con código 1. Eliminé solo ese archivo temporal, repetí y salió con 0. Volví a proyecto-final-u3 sin errores intencionales ni un commit roto.
+
+Conservo las salidas en resultados/error-controlado.txt y error-corregido.txt. Es evidencia local, no una ejecución de GitHub Actions. Necesito autorizar push de una rama de prueba y sus commits para demostrar fallo/corrección remotos.
+
+Tengo ocho commits heredados, sin afirmar que todos pertenezcan a esta semana. Los nuevos cambios son reales; su historial está en resultados/git-final.txt.
+
+[CAPTURA S1-01: terminal con rama, historial y 25 pruebas finales].
+
+[CAPTURA S1-02: Actions exitoso en ambos sistemas después de push autorizado].
+
+[CAPTURA S1-03: Actions fallido y corregido en rama de prueba autorizada].

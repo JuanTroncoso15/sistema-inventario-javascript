@@ -1,0 +1,73 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [4 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2565 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+(# Semana 2: liberación y despliegue) Tj
+T* () Tj
+T* (Preparé 1.0.0 en package.json y package-lock.json. Mi base decía 2.0.0: conservo su historia y) Tj
+T* (explico que esta numeración corresponde a la entrega académica; debo acordarla antes de) Tj
+T* (integrar a main. Preparé CHANGELOG.md y una etiqueta local v1.0.0-u3, sin release pública.) Tj
+T* () Tj
+T* (Preparé render.yaml con Node 24.21.0, health, HOST=0.0.0.0, PORT asignado por Render y SQLite) Tj
+T* (en /var/data/inventario.sqlite. El disco conserva también WAL/SHM. Uso NODE_ENV=production y) Tj
+T* (COOKIE_SECURE=true porque Render termina HTTPS. No debo exponer directamente el proceso HTTP) Tj
+T* (fuera de ese proxy confiable.) Tj
+T* () Tj
+T* (La [configuración de Node]\(https://render.com/docs/node-version\) permite fijar Node 24. Los) Tj
+T* ([discos persistentes]\(https://render.com/docs/disks\) conservan solo archivos bajo el montaje y) Tj
+T* (requieren un servicio compatible de pago; implican una sola instancia e interrupción durante) Tj
+T* (deploy. Render es adecuado para esta entrega pequeña. El plan gratuito sin disco no cumple) Tj
+T* (persistencia SQLite. Antes de confirmar revisaré el costo de cómputo y disco en [precios) Tj
+T* (oficiales]\(https://render.com/pricing\): no tengo una cotización confirmada.) Tj
+T* () Tj
+T* (Configuré autoDeployTrigger: checksPass conforme a la [referencia) Tj
+T* (Blueprint]\(https://render.com/docs/blueprint-spec\). Render [espera checks) Tj
+T* (exitosos]\(https://render.com/docs/deploys\) antes de desplegar; el build además repite) Tj
+T* (validaciones. No creé servicios, contraté planes ni publiqué.) Tj
+T* () Tj
+T* (La API y la PWA permanecen en el mismo origen HTTPS. La publicación y sus pruebas reales siguen) Tj
+T* (pendientes. El manual 07 detalla publicación, validación y recuperación.) Tj
+T* () Tj
+T* ([ENLACE PÚBLICO: pendiente de autorización y creación del servicio].) Tj
+T* () Tj
+T* ([CAPTURA S2-01: servicio, commit y despliegue aprobado por CI].) Tj
+T* () Tj
+T* ([CAPTURA S2-02: registro/login, CRUD, búsqueda y estadísticas públicas].) Tj
+T* () Tj
+T* ([CAPTURA S2-03: producto conservado tras reinicio y actualización real 1.0.1].) Tj
+T* () Tj
+T* ([CAPTURA S2-04: PWA instalada en dispositivo].) Tj
+T* () Tj
+T* (No publiqué 1.0.1. Después de validar 1.0.0 realizaré un cambio visible real, actualizaré ambas) Tj
+T* (versiones y el caché del service worker, ejecutaré CI y comprobaré despliegue y persistencia.) Tj
+T* (No uso una modificación local como evidencia de publicación.) Tj
+T* () Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000210 00000 n 
+0000000336 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2953
+%%EOF

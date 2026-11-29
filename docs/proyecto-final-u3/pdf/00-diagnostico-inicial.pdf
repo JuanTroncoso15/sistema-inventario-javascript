@@ -1,0 +1,103 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [4 0 R 6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 3276 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+(# Diagnóstico inicial - 29 de noviembre de 2026) Tj
+T* () Tj
+T* (Analicé el Sistema de Inventario de) Tj
+T* ([JuanTroncoso15/sistema-inventario-javascript]\(https://github.com/JuanTroncoso15/sistema-invent) Tj
+T* (ario-javascript\). Partí de entrega-2, commit bbf289d, sin cambios locales. Encontré también) Tj
+T* (main, respaldo-entrega-1 y referencias locales origin. No hice fetch ni afirmo que estas) Tj
+T* (referencias representen el estado remoto actual.) Tj
+T* () Tj
+T* (Mi entorno tiene Node v24.21.0 y SQLite integrado mediante node:sqlite. No hay dependencias npm) Tj
+T* (externas. PowerShell bloquea npm.ps1; usé npm.cmd sin modificar su política. Antes de editar) Tj
+T* (ejecuté 23 pruebas: 23 exitosas, cero fallos; pasó también la validación de sintaxis.) Tj
+T* () Tj
+T* (## Estructura revisada) Tj
+T* () Tj
+T* (| Ruta | Responsabilidad |) Tj
+T* (|---|---|) Tj
+T* (| server.js | HTTP/HTTPS, autenticación, sesiones, CSRF, API y SQLite |) Tj
+T* (| src/index.html, src/css/ | Interfaz existente, conservada |) Tj
+T* (| src/js/ | Validaciones, API, inventario, almacenamiento y móvil |) Tj
+T* (| src/sw.js, manifest.webmanifest, icons/ | PWA y shell offline |) Tj
+T* (| tests/ | Inventario, API e interfaz con DOM mínimo |) Tj
+T* (| scripts/ | Sintaxis, lockfile, proveedor externo, navegador y empaquetado |) Tj
+T* (| .github/workflows/ci.yml | CI en Windows/Linux, Node 24 |) Tj
+T* (| data/ | Datos privados ignorados por Git |) Tj
+T* (| docs/, artifacts/ | Documentos y artefactos locales |) Tj
+T* () Tj
+T* (Ya funcionaban según las pruebas: registro/login/logout, CRUD privado por cuenta, búsqueda,) Tj
+T* (estadísticas, alertas, importación atómica, persistencia y shell offline. Las pruebas no) Tj
+T* (sustituyen una inspección visual ni instalación física de la PWA.) Tj
+T* () Tj
+T* (## Historial real heredado) Tj
+T* () Tj
+T* (| Commit | Cambio |) Tj
+T* (|---|---|) Tj
+T* (| 75b85c7 | Inicializar proyecto y carpetas |) Tj
+T* (| 2e2ce70 | Registro y almacenamiento de productos |) Tj
+T* (| ef73ec8 | Edición, eliminación y búsqueda |) Tj
+T* (| cd950bd | Pruebas automatizadas |) Tj
+T* (| 21f8382 | GitHub Actions y documentación |) Tj
+T* (| fdd4a65 | Corrección de lockfile |) Tj
+T* (| eb7a3fa | Documentación final |) Tj
+T* (| bbf289d | Segunda entrega |) Tj
+T* () Tj
+T* (Existen ocho commits, pero no atribuyo todos a esta etapa de CI. No fabriqué commits para) Tj
+T* (alcanzar una cantidad.) Tj
+T* () Tj
+T* (## Respaldo y faltantes) Tj
+T* () Tj
+T* (Antes de editar creé artifacts/respaldo-antes-u3.bundle y una copia privada de data en) Tj
+T* (artifacts/respaldo-data-u3/data/. Además generé una instantánea SQLite consistente con VACUUM) Tj
+T* (INTO en artifacts/respaldo-data-u3/snapshot-consistente.sqlite. No borré ni modifiqué registros) Tj
+T* (originales; estos respaldos no deben publicarse.) Tj
+T* () Tj
+T* (Creé proyecto-final-u3. Escribir en .git requirió la elevación del sandbox y se autorizó para) Tj
+T* (las operaciones locales solicitadas. Faltaban health, monitoreo HTTP, preparación de despliegue) Tj
+T* (persistente, medición comparada y documentos U3. Encontré versión 2.0.0: la rama académica usa) Tj
+T* (1.0.0 por solicitud expresa y conserva el historial; explico la discrepancia en CHANGELOG.md.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 36 >>
+stream
+BT /F1 9 Tf 12 TL 36 756 Td
+() Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000216 00000 n 
+0000000342 00000 n 
+0000003670 00000 n 
+0000003796 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3882
+%%EOF

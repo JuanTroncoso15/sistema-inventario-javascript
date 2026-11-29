@@ -10,7 +10,8 @@ test('health consulta SQLite; métricas y logs no revelan secretos',async t=>{
   const base=`http://127.0.0.1:${app.server.address().port}`;
   const r=await fetch(base+'/health?token=secreto',{headers:{Cookie:'secreto'}});
   assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');
-  assert.equal((await r.json()).status,'ok');
+  const health=await r.json();assert.equal(health.status,'ok');
+  assert.equal(health.version,require('../package.json').version);
   assert.equal((await fetch(base+'/health',{method:'POST'})).status,405);
   assert.equal((await fetch(base+'/api/products?email=secreto')).status,401);
   assert.equal(app.metrics.requests,3);assert.equal(app.metrics.statuses[401],1);

@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-29T06:35:09.132Z",
+  "engine": "Chrome Page.printToPDF",
+  "format": "A4, encabezados, tablas, márgenes, numeración",
+  "documents": [
+    {
+      "file": "00-diagnostico-inicial.pdf",
+      "bytes": 76124,
+      "pages": 2
+    },
+    {
+      "file": "01-entrega-semana-1.pdf",
+      "bytes": 67938,
+      "pages": 1
+    },
+    {
+      "file": "02-entrega-semana-2.pdf",
+      "bytes": 61131,
+      "pages": 1
+    },
+    {
+      "file": "03-entrega-semana-3.pdf",
+      "bytes": 59776,
+      "pages": 2
+    },
+    {
+      "file": "04-documento-final.pdf",
+      "bytes": 75524,
+      "pages": 3
+    },
+    {
+      "file": "05-guion-video-ingles.pdf",
+      "bytes": 95659,
+      "pages": 7
+    },
+    {
+      "file": "06-lista-de-evidencias.pdf",
+      "bytes": 76475,
+      "pages": 2
+    },
+    {
+      "file": "07-manual-de-despliegue.pdf",
+      "bytes": 83381,
+      "pages": 2
+    },
+    {
+      "file": "08-resultados-y-comparaciones.pdf",
+      "bytes": 93562,
+      "pages": 2
+    },
+    {
+      "file": "09-estado-de-requisitos.pdf",
+      "bytes": 93911,
+      "pages": 3
+    },
+    {
+      "file": "10-informe-codex.pdf",
+      "bytes": 78053,
+      "pages": 2
+    }
+  ]
+}

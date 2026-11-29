@@ -61,3 +61,10 @@ temp/
 *.swp
 *.swo
 *~
+
+# Herramientas de QA, respaldos y salidas de impresión privadas
+*.bundle
+*.bak
+*.backup
+backups/
+respaldo*/

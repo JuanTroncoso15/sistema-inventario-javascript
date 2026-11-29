@@ -30,6 +30,9 @@ jobs:
       - name: Ejecutar pruebas
         run: npm test
 
+      - name: Verificar aplicación HTTP y recursos PWA
+        run: node scripts/smoke.js
+
       - name: Preparar paquete móvil PWA
         run: npm run mobile:package
 

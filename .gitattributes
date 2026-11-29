@@ -1,0 +1,2 @@
+# Los offsets internos PDF son binarios: no convertir LF/CRLF al clonar.
+*.pdf binary

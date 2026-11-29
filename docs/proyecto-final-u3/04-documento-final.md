@@ -3,7 +3,7 @@
 **Materia:** Desarrollo, integración, liberación y monitoreo de software.  
 **Estudiante:** [MI NOMBRE COMPLETO]. **Carrera:** Tecnologías de la Información.  
 **Universidad, docente, grupo:** [COMPLETAR]. **Fecha:** 29 de noviembre de 2026.  
-**Estado:** implementación local y preparación; publicación pendiente.
+**Estado:** código publicado y CI remoto validado; despliegue de la aplicación pendiente.
 
 ## 1. Descripción general, problemática y objetivos
 
@@ -25,11 +25,11 @@ Mi repositorio es [sistema-inventario-javascript](https://github.com/JuanTroncos
 
 ## 5. Integración continua y prueba de error
 
-CI usa Node 24 en Linux/Windows, valida sintaxis y lockfile, ejecuta 25 pruebas, smoke HTTP y empaqueta PWA ante push/PR. Antes de editar pasaron las 23 pruebas existentes. Al final pasaron 25 con cero fallos. La ejecución remota del workflow requiere push autorizado.
+CI usa Node 24 en Linux/Windows, valida sintaxis y lockfile, ejecuta 25 pruebas, smoke HTTP y empaqueta PWA ante push/PR. Antes de editar pasaron las 23 pruebas existentes. Al final pasaron 25 con cero fallos. Publiqué la rama con autorización y ambos jobs remotos pasaron. Los enlaces reales están al final de este documento.
 
 En prueba-error-u3 agregué un archivo JavaScript temporal inválido. El validador detectó el error con código 1; después de eliminarlo pasó con 0. Guardé ambas salidas y regresé a la rama final limpia de errores intencionales. No presento esta prueba local como Actions remoto.
 
-[CAPTURAS: S1-02 y S1-03, CI remoto pendiente].
+[CAPTURAS: S1-02 y S1-03; runs reales disponibles, imágenes manuales pendientes].
 
 ## 6. Liberación y despliegue continuo
 
@@ -57,4 +57,16 @@ Usé npm.cmd ante la restricción de PowerShell; elevé solo las operaciones Git
 
 ## 10. Conclusión personal
 
-Aprendí que una aplicación funcional necesita también verificaciones reproducibles, almacenamiento duradero y monitoreo. Logré ampliar la validación local y medir una mejora conservando el sistema existente. Mi límite actual es la evidencia externa: debo autorizar publicación, verificarla y grabar mi demostración antes de considerar completa la entrega universitaria. La matriz 09 distingue lo completado de lo pendiente sin convertir preparación en resultados públicos.
+Aprendí que una aplicación funcional necesita también verificaciones reproducibles, almacenamiento duradero y monitoreo. Logré ampliar la validación local y medir una mejora conservando el sistema existente. Completé la evidencia remota de CI y su prueba de error/corrección. Aún debo autorizar el despliegue de la aplicación, validarlo y grabar mi demostración antes de considerar completa la entrega universitaria. La matriz 09 distingue lo completado de lo pendiente sin convertir preparación en resultados públicos.
+
+## Evidencias remotas confirmadas
+
+La publicación de GitHub y el envío secuencial de fallo/corrección fueron autorizados y ejecutados. No autoricé ni realicé despliegue público, pagos o publicación de etiquetas.
+
+| Ejecución | ID | Commit | Linux | Windows | Enlace |
+|---|---|---|---|---|---|
+| Publicación inicial | 46235516728 | 8b66850 | success | success | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235516728) |
+| Error controlado | 46235599602 | 56dd46f | failure | failure | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235599602) |
+| Corrección | 46235687787 | 0e3d481 | success | success | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235687787) |
+
+Ver 12-resultados-github-actions.md para los nueve nombres de capturas, URLs de cada job y ubicación de los artefactos descargados.

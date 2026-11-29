@@ -1,4 +1,4 @@
-# Revisión final y publicación pendiente
+# Revisión final y comandos de publicación (ejecutados con autorización)
 
 ## Estado comprobado
 
@@ -120,4 +120,16 @@ Los PDF ahora tienen A4, márgenes, encabezados, tablas, tipografía proporciona
 
 ## Pendientes reales
 
-Necesito autorizar los pushes descritos, incluida la exposición de metadatos históricos. Después guardaré URLs y artefactos reales de Actions. Render, costos, HTTPS público, persistencia pública, actualización real 2.1.1, UptimeRobot, PWA física y grabación siguen pendientes y requieren sus propias autorizaciones o acciones manuales. No ejecuté ninguno de esos pasos externos.
+Los pushes descritos y metadatos históricos ya fueron autorizados; conservé URLs y artefactos reales de Actions. Los comandos anteriores se conservan como procedimiento y registro, sin repetir envíos innecesariamente. Render, costos, HTTPS público, persistencia pública, actualización real 2.1.1, UptimeRobot, PWA física y grabación siguen pendientes y requieren sus propias autorizaciones o acciones manuales. No ejecuté ninguno de esos pasos externos.
+
+## Evidencias remotas confirmadas
+
+La publicación de GitHub y el envío secuencial de fallo/corrección fueron autorizados y ejecutados. No autoricé ni realicé despliegue público, pagos o publicación de etiquetas.
+
+| Ejecución | ID | Commit | Linux | Windows | Enlace |
+|---|---|---|---|---|---|
+| Publicación inicial | 46235516728 | 8b66850 | success | success | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235516728) |
+| Error controlado | 46235599602 | 56dd46f | failure | failure | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235599602) |
+| Corrección | 46235687787 | 0e3d481 | success | success | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235687787) |
+
+Ver 12-resultados-github-actions.md para los nueve nombres de capturas, URLs de cada job y ubicación de los artefactos descargados.

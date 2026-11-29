@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-29T06:53:44.950Z",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "commit": "8b668508f1c32f18a3d74fb721d980600a687438",
+  "steps": [
+    {
+      "name": "publicación",
+      "exitCode": 0,
+      "durationMs": 68.33
+    },
+    {
+      "name": "lockfile",
+      "exitCode": 0,
+      "durationMs": 24.547
+    },
+    {
+      "name": "sintaxis",
+      "exitCode": 0,
+      "durationMs": 548.829
+    },
+    {
+      "name": "pruebas",
+      "exitCode": 0,
+      "durationMs": 5978.309
+    },
+    {
+      "name": "smoke HTTP/PWA",
+      "exitCode": 0,
+      "durationMs": 119.988
+    },
+    {
+      "name": "paquete PWA",
+      "exitCode": 0,
+      "durationMs": 29.703
+    }
+  ],
+  "success": true
+}

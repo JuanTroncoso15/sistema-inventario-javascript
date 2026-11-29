@@ -28,3 +28,15 @@ Necesito autorización previa para push, prueba remota y publicación. Ocultaré
 ## Evidencia nueva de revisión
 
 Ya generé inventario-desktop.png, inventario-mobile.png y error-conexion.png con Chrome real y datos ficticios. No equivalen a servicio público ni instalación física. Conservo navegador-exitoso.json y lighthouse-resumen.json en resultados/. Las salidas CI locales están en resultados/ci-control/. Las capturas remotas, del teléfono y del video siguen pendientes.
+
+## Evidencias remotas confirmadas
+
+La publicación de GitHub y el envío secuencial de fallo/corrección fueron autorizados y ejecutados. No autoricé ni realicé despliegue público, pagos o publicación de etiquetas.
+
+| Ejecución | ID | Commit | Linux | Windows | Enlace |
+|---|---|---|---|---|---|
+| Publicación inicial | 46235516728 | 8b66850 | success | success | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235516728) |
+| Error controlado | 46235599602 | 56dd46f | failure | failure | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235599602) |
+| Corrección | 46235687787 | 0e3d481 | success | success | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235687787) |
+
+Ver 12-resultados-github-actions.md para los nueve nombres de capturas, URLs de cada job y ubicación de los artefactos descargados.

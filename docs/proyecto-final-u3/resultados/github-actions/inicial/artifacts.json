@@ -1,0 +1,85 @@
+{
+  "total_count": 4,
+  "artifacts": [
+    {
+      "id": 15300120382,
+      "node_id": "MDg6QXJ0aWZhY3QxNTMwMDEyMDM4Mg==",
+      "name": "inventario-pwa-windows-latest",
+      "size_in_bytes": 1469098,
+      "url": "https://api.github.com/repos/JuanTroncoso15/sistema-inventario-javascript/actions/artifacts/15300120382",
+      "archive_download_url": "https://api.github.com/repos/JuanTroncoso15/sistema-inventario-javascript/actions/artifacts/15300120382/zip",
+      "expired": false,
+      "digest": "sha256:5b97afa55690c411dbe0c9e7cfe99c42f370aa4b10aad9ea812b06babb6316fa",
+      "created_at": "2026-11-29T06:54:11Z",
+      "updated_at": "2026-11-29T06:54:11Z",
+      "expires_at": "2026-12-06T06:54:09Z",
+      "workflow_run": {
+        "id": 46235516728,
+        "repository_id": 1431733876,
+        "head_repository_id": 1431733876,
+        "head_branch": "proyecto-final-u3",
+        "head_sha": "8b668508f1c32f18a3d74fb721d980600a687438"
+      }
+    },
+    {
+      "id": 15299626731,
+      "node_id": "MDg6QXJ0aWZhY3QxNTI5OTYyNjczMQ==",
+      "name": "validacion-windows-latest",
+      "size_in_bytes": 1847,
+      "url": "https://api.github.com/repos/JuanTroncoso15/sistema-inventario-javascript/actions/artifacts/15299626731",
+      "archive_download_url": "https://api.github.com/repos/JuanTroncoso15/sistema-inventario-javascript/actions/artifacts/15299626731/zip",
+      "expired": false,
+      "digest": "sha256:4ccf9ae7e0b09e61399a75f68338cba7177d5d0b1094fb1bb0cb99b27bd8fce2",
+      "created_at": "2026-11-29T06:54:08Z",
+      "updated_at": "2026-11-29T06:54:08Z",
+      "expires_at": "2026-12-13T06:54:06Z",
+      "workflow_run": {
+        "id": 46235516728,
+        "repository_id": 1431733876,
+        "head_repository_id": 1431733876,
+        "head_branch": "proyecto-final-u3",
+        "head_sha": "8b668508f1c32f18a3d74fb721d980600a687438"
+      }
+    },
+    {
+      "id": 15299377943,
+      "node_id": "MDg6QXJ0aWZhY3QxNTI5OTM3Nzk0Mw==",
+      "name": "validacion-ubuntu-latest",
+      "size_in_bytes": 1883,
+      "url": "https://api.github.com/repos/JuanTroncoso15/sistema-inventario-javascript/actions/artifacts/15299377943",
+      "archive_download_url": "https://api.github.com/repos/JuanTroncoso15/sistema-inventario-javascript/actions/artifacts/15299377943/zip",
+      "expired": false,
+      "digest": "sha256:f460d076eea9c1b470af870e42899bebde70610081e85babde4c57b497cdca12",
+      "created_at": "2026-11-29T06:53:53Z",
+      "updated_at": "2026-11-29T06:53:53Z",
+      "expires_at": "2026-12-13T06:53:51Z",
+      "workflow_run": {
+        "id": 46235516728,
+        "repository_id": 1431733876,
+        "head_repository_id": 1431733876,
+        "head_branch": "proyecto-final-u3",
+        "head_sha": "8b668508f1c32f18a3d74fb721d980600a687438"
+      }
+    },
+    {
+      "id": 15298879771,
+      "node_id": "MDg6QXJ0aWZhY3QxNTI5ODg3OTc3MQ==",
+      "name": "inventario-pwa-ubuntu-latest",
+      "size_in_bytes": 1468628,
+      "url": "https://api.github.com/repos/JuanTroncoso15/sistema-inventario-javascript/actions/artifacts/15298879771",
+      "archive_download_url": "https://api.github.com/repos/JuanTroncoso15/sistema-inventario-javascript/actions/artifacts/15298879771/zip",
+      "expired": false,
+      "digest": "sha256:15db5417ce18afedc9174492b958811df4ba8908eea3e212f958eddfef45d84c",
+      "created_at": "2026-11-29T06:53:55Z",
+      "updated_at": "2026-11-29T06:53:55Z",
+      "expires_at": "2026-12-06T06:53:53Z",
+      "workflow_run": {
+        "id": 46235516728,
+        "repository_id": 1431733876,
+        "head_repository_id": 1431733876,
+        "head_branch": "proyecto-final-u3",
+        "head_sha": "8b668508f1c32f18a3d74fb721d980600a687438"
+      }
+    }
+  ]
+}

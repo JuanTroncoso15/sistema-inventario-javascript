@@ -1,0 +1,103 @@
+{
+  "runs": [
+    {
+      "id": 46235516728,
+      "phase": "inicial",
+      "url": "https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235516728",
+      "headSha": "8b668508f1c32f18a3d74fb721d980600a687438",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141260550957,
+          "name": "build-and-test (ubuntu-latest)",
+          "url": "https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235516728/job/141260550957",
+          "conclusion": "success"
+        },
+        {
+          "id": 141260551201,
+          "name": "build-and-test (windows-latest)",
+          "url": "https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235516728/job/141260551201",
+          "conclusion": "success"
+        }
+      ],
+      "validation": [
+        {
+          "os": "ubuntu-latest",
+          "node": "v24.22.3",
+          "success": true
+        },
+        {
+          "os": "windows-latest",
+          "node": "v24.22.3",
+          "success": true
+        }
+      ]
+    },
+    {
+      "id": 46235599602,
+      "phase": "fallo",
+      "url": "https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235599602",
+      "headSha": "56dd46f0b4647246cc59d007fcef4eae1fdf1434",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 141260811431,
+          "name": "build-and-test (ubuntu-latest)",
+          "url": "https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235599602/job/141260811431",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141260811639,
+          "name": "build-and-test (windows-latest)",
+          "url": "https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235599602/job/141260811639",
+          "conclusion": "failure"
+        }
+      ],
+      "validation": [
+        {
+          "os": "ubuntu-latest",
+          "node": "v24.22.3",
+          "success": false
+        },
+        {
+          "os": "windows-latest",
+          "node": "v24.22.3",
+          "success": false
+        }
+      ]
+    },
+    {
+      "id": 46235687787,
+      "phase": "correccion",
+      "url": "https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235687787",
+      "headSha": "0e3d481edb1b2927038ee807d4ba3ccf15067e77",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141261085830,
+          "name": "build-and-test (windows-latest)",
+          "url": "https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235687787/job/141261085830",
+          "conclusion": "success"
+        },
+        {
+          "id": 141261086044,
+          "name": "build-and-test (ubuntu-latest)",
+          "url": "https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235687787/job/141261086044",
+          "conclusion": "success"
+        }
+      ],
+      "validation": [
+        {
+          "os": "ubuntu-latest",
+          "node": "v24.22.3",
+          "success": true
+        },
+        {
+          "os": "windows-latest",
+          "node": "v24.22.3",
+          "success": true
+        }
+      ]
+    }
+  ]
+}

@@ -44,4 +44,16 @@ Si falla CI corrijo con un nuevo commit. Si falla producción reviso health/logs
 
 ## Revisión vigente
 
-Uso producto 2.1.0 para continuar 2.0.0. Los hitos académicos 1.0.0/1.0.1 corresponden a producto 2.1.0/2.1.1; confirmaré la equivalencia con mi profesor. No enviaré la antigua etiqueta v1.0.0-u3. Los comandos exactos de push y espera de Actions están en 11-revision-y-publicacion.md. No se han ejecutado.
+Uso producto 2.1.0 para continuar 2.0.0. Los hitos académicos 1.0.0/1.0.1 corresponden a producto 2.1.0/2.1.1; confirmaré la equivalencia con mi profesor. No enviaré la antigua etiqueta v1.0.0-u3. Los comandos exactos de push y espera de Actions están en 11-revision-y-publicacion.md. Ya ejecuté los envíos GitHub autorizados; conservé resultados reales en el documento 12. Render, pagos y etiquetas siguen sin autorización.
+
+## Evidencias remotas confirmadas
+
+La publicación de GitHub y el envío secuencial de fallo/corrección fueron autorizados y ejecutados. No autoricé ni realicé despliegue público, pagos o publicación de etiquetas.
+
+| Ejecución | ID | Commit | Linux | Windows | Enlace |
+|---|---|---|---|---|---|
+| Publicación inicial | 46235516728 | 8b66850 | success | success | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235516728) |
+| Error controlado | 46235599602 | 56dd46f | failure | failure | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235599602) |
+| Corrección | 46235687787 | 0e3d481 | success | success | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235687787) |
+
+Ver 12-resultados-github-actions.md para los nueve nombres de capturas, URLs de cada job y ubicación de los artefactos descargados.

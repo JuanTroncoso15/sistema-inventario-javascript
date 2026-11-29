@@ -1,0 +1,56 @@
+
+=== publicación: salida 0 ===
+{
+  "status": "ok",
+  "trackedFiles": 92,
+  "historicalBlobs": 158,
+  "ignoredProbes": 6,
+  "scope": "archivos Git e historial local; patrones conocidos, sin garantía exhaustiva"
+}
+
+=== lockfile: salida 0 ===
+package.json y lockfile coherentes; cero dependencias externas.
+
+=== sintaxis: salida 0 ===
+Sintaxis JavaScript correcta.
+
+=== pruebas: salida 0 ===
+✔ registro, hash, login, cookie, CSRF y cierre de sesión (1311.3489ms)
+✔ CRUD real y aislamiento entre propietarios (458.6165ms)
+✔ validaciones, duplicados y consultas parametrizadas (237.594ms)
+✔ importación atómica, repetible y sin sobreescrituras (230.6305ms)
+✔ sesiones caducadas y límite de intentos (3271.3269ms)
+✔ contrato externo y caché con doble explícito de pruebas (226.9678ms)
+✔ fallo externo no se presenta como tasa real (220.1074ms)
+✔ SQLite conserva productos y sesiones al reiniciar (291.3624ms)
+✔ archivos públicos y bloqueo de lectura fuera de src (13.6176ms)
+✔ rechazo de JSON inválido, cuerpos grandes y formato incorrecto (224.9063ms)
+✔ respuesta externa inválida o no exitosa produce 502 (449.4052ms)
+✔ interfaz → API → SQLite: acceso, migración, CRUD, búsqueda y salida sin pérdida local (1232.3405ms)
+✔ cliente API informa errores HTTP, JSON inválido y fallo de conexión (2.0569ms)
+✔ service worker excluye API privada y ofrece shell sin conexión (1.1173ms)
+✔ manifest móvil e iconos PNG corresponden a sus dimensiones (0.6068ms)
+✔ debe agregar un producto con datos válidos (43.6037ms)
+✔ debe eliminar un producto por su id (0.2026ms)
+✔ debe actualizar un producto existente (0.3896ms)
+✔ debe calcular correctamente el valor total del inventario (0.9213ms)
+✔ no debe aceptar cantidades negativas (0.5439ms)
+✔ no debe aceptar precios negativos (0.2263ms)
+✔ debe permitir buscar productos por nombre o categoría (0.2782ms)
+✔ debe identificar productos con pocas existencias (0.2472ms)
+✔ health consulta SQLite; métricas y logs no revelan secretos (494.7584ms)
+✔ caché estática conserva el contenido y no almacena rutas privadas (43.337ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7135.8272
+
+=== smoke HTTP/PWA: salida 0 ===
+Smoke HTTP: health, interfaz y recursos PWA disponibles.
+
+=== paquete PWA: salida 0 ===
+Paquete PWA ejecutable preparado en artifacts/mobile-pwa. No es un APK ni prueba de instalación en un dispositivo.

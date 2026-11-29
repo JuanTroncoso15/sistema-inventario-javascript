@@ -1,0 +1,178 @@
+{
+  "conclusion": "success",
+  "createdAt": "2026-11-29T06:56:01Z",
+  "databaseId": 46235687787,
+  "event": "push",
+  "headSha": "0e3d481edb1b2927038ee807d4ba3ccf15067e77",
+  "jobs": [
+    {
+      "completedAt": "2026-11-29T06:56:38Z",
+      "conclusion": "success",
+      "databaseId": 141261085830,
+      "name": "build-and-test (windows-latest)",
+      "startedAt": "2026-11-29T06:56:05Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T06:56:08Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T06:56:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:16Z",
+          "conclusion": "success",
+          "name": "Clonar repositorio",
+          "number": 2,
+          "startedAt": "2026-11-29T06:56:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:20Z",
+          "conclusion": "success",
+          "name": "Configurar Node.js",
+          "number": 3,
+          "startedAt": "2026-11-29T06:56:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:30Z",
+          "conclusion": "success",
+          "name": "Validar publicación, lockfile, sintaxis, pruebas, HTTP y PWA",
+          "number": 4,
+          "startedAt": "2026-11-29T06:56:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:31Z",
+          "conclusion": "success",
+          "name": "Conservar resultados incluso ante fallo",
+          "number": 5,
+          "startedAt": "2026-11-29T06:56:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:33Z",
+          "conclusion": "success",
+          "name": "Conservar paquete PWA",
+          "number": 6,
+          "startedAt": "2026-11-29T06:56:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:34Z",
+          "conclusion": "success",
+          "name": "Post Configurar Node.js",
+          "number": 11,
+          "startedAt": "2026-11-29T06:56:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:36Z",
+          "conclusion": "success",
+          "name": "Post Clonar repositorio",
+          "number": 12,
+          "startedAt": "2026-11-29T06:56:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:36Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-11-29T06:56:36Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235687787/job/141261085830"
+    },
+    {
+      "completedAt": "2026-11-29T06:56:17Z",
+      "conclusion": "success",
+      "databaseId": 141261086044,
+      "name": "build-and-test (ubuntu-latest)",
+      "startedAt": "2026-11-29T06:56:04Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T06:56:06Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T06:56:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:07Z",
+          "conclusion": "success",
+          "name": "Clonar repositorio",
+          "number": 2,
+          "startedAt": "2026-11-29T06:56:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:07Z",
+          "conclusion": "success",
+          "name": "Configurar Node.js",
+          "number": 3,
+          "startedAt": "2026-11-29T06:56:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:13Z",
+          "conclusion": "success",
+          "name": "Validar publicación, lockfile, sintaxis, pruebas, HTTP y PWA",
+          "number": 4,
+          "startedAt": "2026-11-29T06:56:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:14Z",
+          "conclusion": "success",
+          "name": "Conservar resultados incluso ante fallo",
+          "number": 5,
+          "startedAt": "2026-11-29T06:56:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:15Z",
+          "conclusion": "success",
+          "name": "Conservar paquete PWA",
+          "number": 6,
+          "startedAt": "2026-11-29T06:56:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:15Z",
+          "conclusion": "success",
+          "name": "Post Configurar Node.js",
+          "number": 11,
+          "startedAt": "2026-11-29T06:56:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:15Z",
+          "conclusion": "success",
+          "name": "Post Clonar repositorio",
+          "number": 12,
+          "startedAt": "2026-11-29T06:56:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T06:56:15Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-11-29T06:56:15Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235687787/job/141261086044"
+    }
+  ],
+  "status": "completed",
+  "updatedAt": "2026-11-29T06:56:38Z",
+  "url": "https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235687787"
+}

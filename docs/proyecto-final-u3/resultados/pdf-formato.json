@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29T06:44:51.545Z",
+  "date": "2026-11-29T06:58:48.012Z",
   "engine": "Chrome Page.printToPDF",
   "format": "A4, encabezados, tablas, márgenes, numeración",
   "documents": [
@@ -10,7 +10,7 @@
     },
     {
       "file": "01-entrega-semana-1.pdf",
-      "bytes": 70334,
+      "bytes": 84413,
       "pages": 2
     },
     {
@@ -25,8 +25,8 @@
     },
     {
       "file": "04-documento-final.pdf",
-      "bytes": 76308,
-      "pages": 3
+      "bytes": 89657,
+      "pages": 4
     },
     {
       "file": "05-guion-video-ingles.pdf",
@@ -35,12 +35,12 @@
     },
     {
       "file": "06-lista-de-evidencias.pdf",
-      "bytes": 77553,
+      "bytes": 90043,
       "pages": 2
     },
     {
       "file": "07-manual-de-despliegue.pdf",
-      "bytes": 86648,
+      "bytes": 99341,
       "pages": 3
     },
     {
@@ -50,18 +50,23 @@
     },
     {
       "file": "09-estado-de-requisitos.pdf",
-      "bytes": 101843,
+      "bytes": 115445,
       "pages": 3
     },
     {
       "file": "10-informe-codex.pdf",
-      "bytes": 67676,
+      "bytes": 81047,
       "pages": 3
     },
     {
       "file": "11-revision-y-publicacion.pdf",
-      "bytes": 110127,
+      "bytes": 122817,
       "pages": 5
+    },
+    {
+      "file": "12-resultados-github-actions.pdf",
+      "bytes": 99134,
+      "pages": 3
     }
   ]
 }

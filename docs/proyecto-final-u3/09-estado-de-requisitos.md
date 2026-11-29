@@ -14,9 +14,9 @@ Clasifico completado como evidencia técnica disponible, pendiente como trabajo 
 | Ocho estrictamente durante primera etapa | pendiente | profesor debe validar distribución real; no fabriqué fechas ni commits |
 | Commits nuevos reales | completado | resultados/git-final.txt |
 | CI Node24, sintaxis, pruebas, smoke y PWA | completado | workflow restringido y scripts/validate.js; resultados/revision-final/ |
-| Ejecución remota CI exitosa | requiere autorización | push no realizado |
+| Ejecución remota CI exitosa | completado | run 46235516728, Linux/Windows exitosos; 12 |
 | Error reversible local y corrección | completado | commits 56dd46f y 0e3d481; resultados/ci-control/; códigos 1 y 0 |
-| Error/corrección en Actions | requiere autorización | rama y commits remotos separados |
+| Error/corrección en Actions | completado | runs 46235599602 fallido y 46235687787 exitoso; ambos sistemas |
 | Versiones sin retroceso, lockfile y CHANGELOG | completado | producto 2.1.0 continúa 2.0.0; health probado |
 | Equivalencia académica 1.0.0/1.0.1 | pendiente | confirmar con profesor mapeo a producto 2.1.0/2.1.1 |
 | Etiqueta local de preparación | completado | v2.1.0; sin release externa; etiqueta antigua conservada sin enviar |
@@ -36,13 +36,25 @@ Clasifico completado como evidencia técnica disponible, pendiente como trabajo 
 | Lighthouse del sitio publicado | requiere autorización | falta despliegue autorizado |
 | k6 | bloqueado | no encontrado en PATH; carga alternativa nativa realizada |
 | Dos oportunidades, mejora y comparación | completado | caché implementada y consulta individual propuesta; 03 y 08 |
-| Documentación editable en español y evidencias | completado | doce documentos; capturas pendientes señaladas |
+| Documentación editable en español y evidencias | completado | trece documentos; capturas pendientes señaladas |
 | PDF | completado | pdf/: A4, márgenes, tablas, encabezados y numeración; originales privados conservados |
 | Guion inglés con tiempos y traducción | completado | 05; cámara y pantalla indicadas |
 | Capturas, PWA física y grabación | pendiente | listado exacto 06; instalación real no acreditada |
-| Push/publicación no autorizados | completado | no ejecutados |
+| Restricciones de publicación | completado | solo ramas GitHub autorizadas; sin main, force, etiquetas ni despliegues |
 | Revisión de privacidad | completado | archivos/historial sin patrones conocidos de secretos; exclusiones comprobadas |
-| Aceptar metadatos históricos | requiere autorización | rutas locales y autoría Git antiguas; logs actuales saneados; sin reescribir historia |
+| Aceptar metadatos históricos | completado | autorización expresa del usuario; sin credenciales detectadas |
 | Comandos exactos de publicación y CI | completado | 11-revision-y-publicacion.md; envíos secuenciales sin force |
 
 La entrega final evaluable queda pendiente de evidencias externas, capturas y grabación. Los porcentajes de la rúbrica no representan una calificación obtenida.
+
+## Evidencias remotas confirmadas
+
+La publicación de GitHub y el envío secuencial de fallo/corrección fueron autorizados y ejecutados. No autoricé ni realicé despliegue público, pagos o publicación de etiquetas.
+
+| Ejecución | ID | Commit | Linux | Windows | Enlace |
+|---|---|---|---|---|---|
+| Publicación inicial | 46235516728 | 8b66850 | success | success | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235516728) |
+| Error controlado | 46235599602 | 56dd46f | failure | failure | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235599602) |
+| Corrección | 46235687787 | 0e3d481 | success | success | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235687787) |
+
+Ver 12-resultados-github-actions.md para los nueve nombres de capturas, URLs de cada job y ubicación de los artefactos descargados.

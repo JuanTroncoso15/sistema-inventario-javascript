@@ -1,6 +1,6 @@
 # Informe de trabajo local actualizado
 
-Retomé proyecto-final-u3 sin cambios locales y conservé los cuatro commits anteriores. Completé esta revisión sin hacer push, publicar servicios, contratar plataformas ni borrar información del usuario.
+Retomé proyecto-final-u3 sin cambios locales y conservé los cuatro commits anteriores. La revisión anterior se realizó sin push. En esta continuación publiqué las dos ramas autorizadas y validé CI remoto; no publiqué servicios, contraté plataformas ni borré información.
 
 ## Cambios realizados
 
@@ -36,4 +36,16 @@ Saneé las rutas locales en los logs actuales y conservé originales privados en
 
 ## Pendientes
 
-Faltan autorización para GitHub, runs remotos y sus URLs, aceptación académica de versiones/distribución de commits, datos propios de portada, despliegue Render y costos aprobados, HTTPS/persistencia públicos, actualización real 2.1.1, UptimeRobot, PWA instalada en teléfono y grabación. La lista exacta de capturas está en 06, el manual en 07 y los estados en 09. No he presentado preparación local como publicación exitosa.
+Ya completé publicación GitHub, runs remotos y sus URLs. Faltan aceptación académica de versiones/distribución de commits, datos propios de portada, despliegue Render y costos aprobados, HTTPS/persistencia públicos, actualización real 2.1.1, UptimeRobot, PWA instalada en teléfono y grabación. La lista exacta de capturas está en 06, el manual en 07 y los estados en 09. No he presentado preparación local como publicación exitosa.
+
+## Evidencias remotas confirmadas
+
+La publicación de GitHub y el envío secuencial de fallo/corrección fueron autorizados y ejecutados. No autoricé ni realicé despliegue público, pagos o publicación de etiquetas.
+
+| Ejecución | ID | Commit | Linux | Windows | Enlace |
+|---|---|---|---|---|---|
+| Publicación inicial | 46235516728 | 8b66850 | success | success | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235516728) |
+| Error controlado | 46235599602 | 56dd46f | failure | failure | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235599602) |
+| Corrección | 46235687787 | 0e3d481 | success | success | [Abrir ejecución](https://github.com/JuanTroncoso15/sistema-inventario-javascript/actions/runs/46235687787) |
+
+Ver 12-resultados-github-actions.md para los nueve nombres de capturas, URLs de cada job y ubicación de los artefactos descargados.

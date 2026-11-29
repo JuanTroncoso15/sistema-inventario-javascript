@@ -97,8 +97,10 @@ Consulta el [documento final](docs/proyecto-final-u3/04-documento-final.md),
 la [matriz de requisitos](docs/proyecto-final-u3/09-estado-de-requisitos.md),
 el [manual de despliegue](docs/proyecto-final-u3/07-manual-de-despliegue.md)
 y el [informe de trabajo](docs/proyecto-final-u3/10-informe-codex.md).
-No se realizó push ni publicación. Continúo 2.0.0 con mejoras compatibles y documento
+Publiqué las ramas autorizadas en GitHub y validé CI en Linux/Windows; no desplegué
+servicios ni publiqué etiquetas. Continúo 2.0.0 con mejoras compatibles y documento
 los hitos académicos 1.0.0/1.0.1 en CHANGELOG.
 La [revisión vigente](docs/proyecto-final-u3/11-revision-y-publicacion.md) incluye
 comandos exactos de publicación, límites de privacidad y resultados Lighthouse reales.
 Ejecuta `npm.cmd run validate` para la misma secuencia usada por CI.
+Consulta los [resultados remotos y enlaces de capturas](docs/proyecto-final-u3/12-resultados-github-actions.md).

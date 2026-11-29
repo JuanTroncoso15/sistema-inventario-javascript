@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-29T06:56:21.189Z",
+  "node": "v24.22.3",
+  "platform": "win32",
+  "commit": "0e3d481edb1b2927038ee807d4ba3ccf15067e77",
+  "steps": [
+    {
+      "name": "publicación",
+      "exitCode": 0,
+      "durationMs": 444.711
+    },
+    {
+      "name": "lockfile",
+      "exitCode": 0,
+      "durationMs": 69.357
+    },
+    {
+      "name": "sintaxis",
+      "exitCode": 0,
+      "durationMs": 1231.954
+    },
+    {
+      "name": "pruebas",
+      "exitCode": 0,
+      "durationMs": 6965.523
+    },
+    {
+      "name": "smoke HTTP/PWA",
+      "exitCode": 0,
+      "durationMs": 195.541
+    },
+    {
+      "name": "paquete PWA",
+      "exitCode": 0,
+      "durationMs": 93.861
+    }
+  ],
+  "success": true
+}

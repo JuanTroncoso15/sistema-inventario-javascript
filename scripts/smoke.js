@@ -13,5 +13,3 @@ const {createApp}=require('../server');
     console.log('Smoke HTTP: health, interfaz y recursos PWA disponibles.');
   } finally {await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
-
-const falloIntegracionControlado = ;

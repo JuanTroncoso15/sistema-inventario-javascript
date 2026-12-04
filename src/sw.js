@@ -1,4 +1,4 @@
-const CACHE = 'inventario-shell-v2';
+﻿const CACHE = 'inventario-shell-v2.1.1';
 const SHELL = ['/', '/index.html', '/css/styles.css', '/js/inventario.js', '/js/storage.js', '/js/api.js', '/js/app.js', '/js/mobile.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL))));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('inventario-shell-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
@@ -12,3 +12,4 @@ self.addEventListener('fetch', event => {
     event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request)));
   }
 });
+

@@ -1,6 +1,6 @@
 # Proyecto Integrador Final DMI — 2.1.2
 
-Preparación sobre 2.1.1. Publicación de GitHub y despliegue del servicio existente autorizados posteriormente, con respaldo previo y sin contratar servicios. La URL confirmada es https://sistema-inventario-javascript.onrender.com; se configura mediante `INVENTORY_URL` al compilar Android. Los documentos de preparación inicial conservan el contexto histórico; el documento 17 contiene el procedimiento vigente y las condiciones pendientes.
+Entrega 2.1.2, código desplegado 897d92d. El servidor y el APK Release firmado 2.1.2/20102 se verificaron; el propietario reportó instalación y pruebas manuales en Motorola. Render Free usa almacenamiento efímero y Auto-Deploy Off, sin respaldo completo remoto, con aceptación expresa de pérdida de datos ficticios. El estado vigente se consolida en el **documento 20**; las instrucciones y resultados anteriores conservan su contexto histórico.
 
 ## Documentos
 
@@ -22,5 +22,10 @@ Preparación sobre 2.1.1. Publicación de GitHub y despliegue del servicio exist
 16. [Capturas pendientes](16-capturas-pendientes.md)
 17. [Publicación, respaldo remoto y evidencia 2.1.2](17-publicacion-2.1.2.md)
 18. [Render Free: autorización, límites y despliegue manual](18-render-free-despliegue-manual.md)
+19. [Verificación remota y generación del APK Release firmado](19-verificacion-remota-y-apk-release.md)
+20. [Informe final y pendientes reales](20-informe-final.md)
+21. [Commit documental, etiqueta y distribución preparados](21-cierre-git-y-distribucion.md)
+
+La carpeta resultados/revision-final/ contiene la validación de cierre, health real y verificación pública del APK. Los logs previos se conservan sin alterar su resultado. Los archivos de distribución se generan en artifacts/entrega-final-2.1.2/, fuera de Git. Commit, etiqueta y publicación quedan pendientes de autorización expresa.
 
 Las evidencias nuevas están en `resultados/`. Las carpetas anteriores de U3 conservan resultados históricos, no certifican esta versión. Los resultados registran el commit base y el hecho de que se probó un árbol modificado sin commit final.

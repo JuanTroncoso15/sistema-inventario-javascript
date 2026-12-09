@@ -12,6 +12,6 @@ Objetivos específicos:
 - Preparar cliente Android y procedimientos Debug/Release firmado sin exponer claves.
 - Registrar pruebas reales, límites y evidencias pendientes.
 
-Incluye preparación local del servidor, PWA, proyecto Android y documentación. No incluye despliegue, push, publicación, pagos, firma con claves reales del propietario, instalación física ni aceptación de licencias de SDK en su nombre. La compilación conectada espera la URL HTTPS confirmada.
+Incluye servidor y PWA existentes, cliente Android, documentación, pruebas, despliegue previamente autorizado y APK Release generado por el propietario. Se verificaron servidor 2.1.2, pruebas, firma y metadatos del APK. El propietario reportó instalación física y pruebas manuales. Esta revisión final solo prepara documentación y distribución: no modifica la aplicación, no despliega ni hace commit, push o etiquetas sin nueva autorización.
 
-Criterios de cierre externo: URL HTTPS funcional, persistencia tras reinicio/redeploy, APK compilado y verificado, pruebas en teléfono y capturas propias de la versión final.
+Criterios acreditados: URL HTTPS 2.1.2, 33 pruebas locales por modo, 14 escenarios remotos y APK firmado 2.1.2/20102. Pendiente documental: capturas y acta de pruebas manuales. Persistencia SQLite local probada; conservación remota tras reinicio/redeploy no garantizada en Render Free y aceptada como limitación para datos ficticios. Ver informe 20 para alcances y pendientes sin extrapolarlos a requisitos no proporcionados.

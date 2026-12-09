@@ -1,5 +1,7 @@
 # Resultados y conclusiones
 
+**Cierre vigente:** ver [informe final](20-informe-final.md) y resultados/revision-final/. Servidor 2.1.2, APK Release firmado 2.1.2/20102, validación automática final y QA remoto acreditados dentro de sus alcances. La instalación y las pruebas manuales del teléfono son reportadas por el propietario. Los párrafos siguientes conservan cronología y resultados previos; las menciones de herramientas faltantes o APK pendiente son históricas.
+
 Actualización de publicación: los párrafos de preparación siguientes conservan resultados históricos. El propietario confirmó URL y herramientas y reportó Debug probado en Motorola; se verificó su metadata. Autorizó publicación/despliegue posteriormente. Se agregó una prueba de respaldo online, total 33; las evidencias prepublicación se guardan en resultados/prepublicacion/. Consultar 17-publicacion-2.1.2.md para el estado vigente. No extrapolar resultados históricos a un despliegue pendiente.
 
 La ejecución vigente está registrada en [resultados/validation.json](resultados/validation.json). Cada etapa conserva salida y código de retorno; no se reemplazan errores de un proveedor por tasas ficticias. Los archivos de U3 son históricos.

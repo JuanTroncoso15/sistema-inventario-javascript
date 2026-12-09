@@ -1,6 +1,6 @@
 # Matriz de pruebas
 
-Ejecutor reproducible: `node scripts/validate-final.js`. Genera resultados en `artifacts/proyecto-integrador-final/` y copias públicas sin credenciales en `resultados/`. Usa bases ficticias; nunca abre data/inventario.sqlite. Los estados definitivos de ejecución están en [validation.json](resultados/validation.json) y sus logs.
+Validación final: `node scripts/validate.js artifacts/revision-final-2.1.2/validation`. Usa bases ficticias en memoria/temporales; nunca abre data/inventario.sqlite. Ver [validation.json final](resultados/revision-final/validation.json), sus logs y el [informe consolidado](20-informe-final.md). Los resultados anteriores permanecen como evidencia histórica, incluidos fallos reales del proveedor externo.
 
 | Caso | Cobertura / archivo | Tipo y límite |
 |---|---|---|
@@ -20,10 +20,11 @@ Ejecutor reproducible: `node scripts/validate-final.js`. Genera resultados en `a
 | PWA, iconos y shell offline | tests/interface.test.js, scripts/smoke.js | Recursos y comportamiento JS, sin instalar |
 | Monitoreo y logs sanitizados | tests/monitoring.test.js | Health, contadores y exclusión de secretos |
 | Modo desarrollo/producción | Suite completa en ambos modos | Producción con COOKIE_SECURE; proxy HTTPS simulado, no TLS extremo a extremo |
-| Android Debug/Release | Pendiente | Java/SDK no detectados, URL y firma pendientes |
+| Android Debug/Release | Debug: metadata verificada; Release: firma, identidad, versión, permisos y no depurable verificados | Instalación y pruebas manuales reportadas por el propietario; faltan capturas/acta |
 | Chrome real, descarga JSON y logout offline | scripts/browser-check.js; resultados/navegador.json | Aprobado fuera del sandbox con perfil temporal; no teléfono |
-| PWA en teléfono, API remota, HTTPS real | Pendiente | Requiere URL autorizada y dispositivo |
+| API remota, HTTPS real | 14 escenarios aprobados | resultados/remote-qa-2.1.2.json; datos ficticios, sin reiniciar servicio |
+| PWA instalada en teléfono | No acreditada | No confundir con APK Release ni Chrome a 390 px |
 
 Se conservaron las 25 pruebas existentes y se añadieron siete de correcciones más una de respaldo online con WAL: 33 en total. La nueva prueba tests/backup.test.js verifica restauración de datos ficticios, fuente intacta y rechazo de sobrescritura o fuente inexistente. La prueba antigua de rate limit se ajustó a fallos repetidos de una misma cuenta: ya no espera bloquear cuentas distintas después de éxitos. No se declara porcentaje de cobertura, auditoría de penetración ni prueba Android instrumentada.
 
-Aceptación manual pendiente: registrar cuenta ficticia, rechazar clave inválida, crear/editar/buscar/eliminar, comprobar usuario B, cerrar/reabrir, modo avión/logout/recarga/recuperación, exportar/importar, cancelar selectores, consultar tasa y comprobar fecha. Repetir en PWA instalada y APK Debug/Release firmados; anotar modelo, SO, WebView, versión, URL y resultado.
+El propietario reportó pruebas manuales de Debug y Release instalados en Motorola Edge 50 Fusion. Falta adjuntar un acta por caso con fecha, SO, WebView, resultado y capturas: el reporte general no acredita individualmente todos los casos. PWA física, actualización entre dos Releases con la misma firma y pruebas Android instrumentadas no se han acreditado. No probar persistencia mediante reinicios de Render Free: puede perderse la base temporal.

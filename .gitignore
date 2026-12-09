@@ -69,6 +69,9 @@ temp/
 backups/
 *.jks
 *.keystore
+*.apk
+*.aab
+*.apks
 keystore.properties
 android/local.properties
 android/.gradle/

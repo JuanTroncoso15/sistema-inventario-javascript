@@ -1,6 +1,6 @@
 ﻿# Historial de cambios
 
-## 2.1.2 — Proyecto Integrador Final DMI, preparación local
+## 2.1.2 — Proyecto Integrador Final DMI, revisión final
 
 - Exportación privada del inventario actual desde SQLite; conserva respaldo local heredado.
 - Autenticación limitada por cuenta y techo de red separado; confianza de proxy explícita con X-Real-IP validada.
@@ -8,11 +8,13 @@
 - Frankfurter valida calendario y rechaza fechas futuras según UTC; conserva fecha visible y errores.
 - Caché PWA actualizada a 2.1.2 sin almacenar respuestas privadas.
 - Proyecto Android WebView de un origen HTTPS configurable, permisos mínimos, selectores de documentos y firma Release mediante entorno privado.
-- Gradle Wrapper 8.13 verificado por SHA-256; APK todavía no generado por falta de Java/SDK y URL definitiva.
-- Siete pruebas nuevas y ampliación de interfaz; 32 pruebas en desarrollo y producción, según resultados registrados.
+- Gradle Wrapper 8.13 verificado por SHA-256; Java 17 y SDK disponibles. APK Release 2.1.2/20102 firmado, firma v2 verificada, sin depuración, permiso INTERNET. Instalación y pruebas en Motorola reportadas por el propietario.
+- Ocho pruebas añadidas a las 25 existentes: 33 aprobadas en desarrollo y producción simulada; incluye respaldo consistente con WAL. Se registraron 14 comprobaciones HTTPS reales aprobadas en Render.
 - Documentación final, procedimientos de firma, distribución interna y evidencias pendientes en docs/proyecto-integrador-final.
 
-Publicación de repositorio y despliegue 2.1.2 autorizados posteriormente. Se añade respaldo SQLite consistente con WAL, prueba de no sobrescritura y CI en desarrollo/producción (33 pruebas). El estado verificable de publicación se registra en docs/proyecto-integrador-final/17-publicacion-2.1.2.md; no se declara despliegue ni Release firmado exitosos antes de comprobarlos.
+Código 897d92d publicado y desplegado manualmente; /health 2.1.2 comprobado. Render Free, DB_PATH=/tmp/inventario.sqlite, sin disco/Shell/SSH y Auto-Deploy Off confirmado por el propietario. Sin respaldo completo remoto; se aceptó posible pérdida de datos ficticios. No se contratan servicios ni se modifica el runtime durante el cierre.
+
+Preparados informe final, distribución privada del APK con SHA-256 y ZIP académico. Commit final de documentación y etiqueta v2.1.2 sobre 897d92d pendientes de autorización; no se crean ni publican en esta revisión. Las evidencias históricas se conservan con su fecha y alcance. Ver docs/proyecto-integrador-final/20-informe-final.md.
 
 ## 2.1.1 — Versión base auditada
 

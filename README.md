@@ -1,6 +1,6 @@
 ﻿# Sistema de Inventario — Proyecto Integrador Final DMI
 
-Versión preparada **2.1.2**, sobre la base 2.1.1. Aplicación HTML/CSS/JavaScript con Node.js 24, SQLite, API REST, autenticación por sesión y PWA. Incluye un proyecto Android WebView que reutiliza el servidor HTTPS; no duplica la API ni la base de datos.
+Versión **2.1.2**, código desplegado **897d92d**, APK Release **20102** firmado y verificado. Aplicación HTML/CSS/JavaScript con Node.js 24, SQLite, API REST, autenticación por sesión y PWA. Android WebView reutiliza el servidor HTTPS; no duplica la API ni la base de datos. Instalación y pruebas manuales en Motorola Edge 50 Fusion reportadas por el propietario.
 
 ## Ejecutar y verificar
 
@@ -15,10 +15,10 @@ Abrir http://localhost:8080. Registrar una cuenta ficticia con contraseña de 12
 npm.cmd test
 npm.cmd run check
 node scripts/check-package.js
-node scripts/validate-final.js
+node scripts/validate.js
 ```
 
-La suite tiene **33 pruebas**: las 25 existentes, siete de correcciones y una de respaldo consistente con WAL. La validación final ejecuta desarrollo/producción con bases ficticias, sintaxis, lockfile, privacidad, smoke, Frankfurter real y empaquetado PWA. Produce logs en `artifacts/proyecto-integrador-final/` y copias en `docs/proyecto-integrador-final/resultados/`. La consulta externa depende de Internet. Las pruebas de producción representan el backend detrás de un proxy HTTPS; no certifican TLS remoto.
+La suite tiene **33 pruebas**: las 25 existentes, siete de correcciones y una de respaldo consistente con WAL. `validate.js` ejecuta desarrollo/producción con bases ficticias, sintaxis, lockfile, privacidad, smoke y empaquetado PWA. Los resultados finales están en `docs/proyecto-integrador-final/resultados/revision-final/`. Las pruebas de producción locales simulan un proxy HTTPS; las **14 comprobaciones HTTPS remotas** se registraron aparte en `resultados/remote-qa-2.1.2.json`. No ejecutar scripts/remote-smoke.js sin autorización: crea cuentas ficticias en el servicio real.
 
 ## Funcionalidades
 
@@ -39,7 +39,7 @@ La ejecución normal crea `data/inventario.sqlite`, excluida de Git. Las pruebas
 | Variable | Uso |
 |---|---|
 | HOST / PORT | Escucha; por defecto 127.0.0.1:8080 |
-| DB_PATH | SQLite privado; en Render debe usar disco persistente |
+| DB_PATH | SQLite privado; Render Free usa /tmp/inventario.sqlite, almacenamiento temporal sin garantía de conservación |
 | NODE_ENV=production | Activa configuración de producción |
 | COOKIE_SECURE=true | Cookie Secure detrás de proxy HTTPS confiable; no crea TLS |
 | TLS_CERT_PATH / TLS_KEY_PATH | HTTPS nativo con certificado y clave válidos |
@@ -59,18 +59,21 @@ Genera `artifacts/mobile-pwa/`: servidor y PWA ejecutables con Node 24, sin dato
 
 El proyecto nativo está en `android/`. Usa únicamente INTERNET y selectores de documentos, mantiene cookies del mismo origen y no desactiva CSRF. Capacitor se evaluó; se eligió WebView directo para conservar el origen HTTPS sin introducir cookies entre orígenes ni usar server.url de desarrollo como Release. Ver [arquitectura](docs/proyecto-integrador-final/05-arquitectura.md).
 
-URL confirmada: https://sistema-inventario-javascript.onrender.com, configurable mediante `INVENTORY_URL`. Su health previo a esta publicación declara 2.1.1; falta verificar 2.1.2 después de un despliegue con respaldo. Se verificaron Java 17 y SDK instalados y metadata del APK Debug 2.1.2-debug/20102. El usuario informó instalación y pruebas en Motorola Edge 50 Fusion. Release firmado aún no acreditado. Seguir [procedimiento Debug y Release](docs/proyecto-integrador-final/11-apk-release.md); las claves permanecen fuera del repositorio.
+URL: https://sistema-inventario-javascript.onrender.com; health 2.1.2 comprobado. Se verificaron Java 17, SDK y APK Release: paquete mx.edu.dmi.inventario, versión 2.1.2, versionCode 20102, firma v2 válida, sin depuración y únicamente INTERNET. [Verificación del APK](docs/proyecto-integrador-final/resultados/revision-final/apk-verificacion.json). Las claves y contraseñas permanecen fuera del repositorio y de la distribución.
 
 ## Entrega y evidencia
 
 - [Documentación final completa](docs/proyecto-integrador-final/README.md).
-- [Matriz de pruebas](docs/proyecto-integrador-final/09-pruebas.md) y [resultados prepublicación](docs/proyecto-integrador-final/resultados/prepublicacion/validation.json).
+- [Informe consolidado final](docs/proyecto-integrador-final/20-informe-final.md).
+- [Matriz de pruebas](docs/proyecto-integrador-final/09-pruebas.md) y [validación final](docs/proyecto-integrador-final/resultados/revision-final/validation.json).
 - [Distribución interna propuesta](docs/proyecto-integrador-final/12-distribucion-interna.md).
 - [Limitaciones](docs/proyecto-integrador-final/14-limitaciones.md) y [capturas pendientes](docs/proyecto-integrador-final/16-capturas-pendientes.md).
 
-Publicación y despliegue del servicio existente autorizados, sin contratar servicios. Falta acreditar respaldo remoto, configuración real del disco/DB_PATH y despliegue final; no actualizar la rama desplegada antes del respaldo. Ver [procedimiento y capturas de publicación](docs/proyecto-integrador-final/17-publicacion-2.1.2.md). También faltan Release firmado y evidencia física de PWA.
+Render se mantiene **Free**, DB_PATH=/tmp/inventario.sqlite, sin disco persistente ni Shell/SSH; Auto-Deploy **Off**, según configuración confirmada por el propietario. Los datos ficticios pueden perderse al desplegar, reiniciar o suspenderse. No se realizó un respaldo completo remoto; el propietario aceptó expresamente ese límite. El respaldo local no representa al servidor. Ver [limitaciones y procedimiento Free](docs/proyecto-integrador-final/18-render-free-despliegue-manual.md).
 
-GitHub Actions valida Linux/Windows en `.github/workflows/ci.yml`, con pruebas en desarrollo y producción simulada. La preparación se publica en release/2.1.2 para CI; proyecto-final-u3 permanece como rama de despliegue prevista hasta confirmar respaldo y configuración real. render.yaml es una referencia: no aplicarlo como Blueprint para crear servicios o planes.
+GitHub Actions validó 897d92d en Linux/Windows, con desarrollo/producción simulada. proyecto-final-u3 y release/2.1.2 señalan ese código. El cierre documental se prepara aparte; **v2.1.2 debe apuntar a 897d92d**, no al futuro commit documental. No se crea commit ni etiqueta en esta revisión sin autorización. render.yaml es una referencia Starter con disco: **no aplicarlo** al servicio Free ni contratar recursos.
+
+Distribución y ZIP preparados bajo `artifacts/entrega-final-2.1.2/`, excluidos de Git: APK firmado, hash, instrucciones, código exacto 897d92d, documentación consolidada y evidencias disponibles. La distribución para el profesor no se publicó. Ver [cierre de Git y distribución](docs/proyecto-integrador-final/21-cierre-git-y-distribucion.md). Las capturas del teléfono, la instalación física PWA y el video permanecen sin archivos aportados en el proyecto.
 
 ## Historial conservado
 

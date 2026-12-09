@@ -1,0 +1,28 @@
+﻿{
+    "verifiedAt":  "2026-12-09T18:16:57.4190199Z",
+    "sourceApk":  "android/app/build/outputs/apk/release/app-release.apk",
+    "bytes":  12856,
+    "apkSha256":  "A039EED448B88A4ECB81AC202799040DCBBE1B82FB6FDCFA117C29814DF3CB2F",
+    "signatureExitCode":  0,
+    "signatureVerified":  true,
+    "signatureDetails":  [
+                             "Verifies",
+                             "Verified using v1 scheme (JAR signing): false",
+                             "Verified using v2 scheme (APK Signature Scheme v2): true",
+                             "Verified using v3 scheme (APK Signature Scheme v3): false",
+                             "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+                             "Verified using v4 scheme (APK Signature Scheme v4): false",
+                             "Signer #1 certificate SHA-256 digest: 4cc6deca1e72ebae9f140d4bf372bd910315d755633d654ed90351d4a92f7285"
+                         ],
+    "certificateSha256":  "4cc6deca1e72ebae9f140d4bf372bd910315d755633d654ed90351d4a92f7285",
+    "applicationId":  "mx.edu.dmi.inventario",
+    "versionName":  "2.1.2",
+    "versionCode":  20102,
+    "debuggable":  false,
+    "permissions":  [
+                        "android.permission.INTERNET"
+                    ],
+    "deviceInstallation":  "Reportada por el propietario en Motorola Edge 50 Fusion; sin captura adjunta",
+    "manualTests":  "Reportadas por el propietario; sin acta detallada adjunta",
+    "sourceCommitReference":  "897d92da7f3a4b72508e0aa372fd7c85a0061f36"
+}

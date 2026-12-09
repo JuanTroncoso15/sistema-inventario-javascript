@@ -1,7 +1,7 @@
 # Limitaciones y trabajo futuro
 
-- Android es código preparado sin compilación ni ejecución: verificar Java, SDK, Gradle, manifiesto fusionado, WebView, selectores, canal de descarga y ciclo de vida en Debug/Release.
-- URL de Render pendiente. No hay evidencia nueva de despliegue, HTTPS remoto, monitor externo ni persistencia tras redeploy.
+- APK Release firmado 2.1.2/20102 y permiso INTERNET verificados; instalación y pruebas manuales reportadas por el propietario. Faltan capturas y acta por caso; no se acreditan pruebas Android instrumentadas ni una actualización entre dos Releases firmados.
+- Servidor HTTPS 2.1.2 y 14 escenarios API remotos verificados. Render Free conserva DB_PATH=/tmp/inventario.sqlite sin disco persistente ni Shell/SSH: puede perder usuarios, productos y sesiones al desplegar, reiniciar o suspenderse. No hay respaldo completo remoto; el propietario aceptó pérdida de datos ficticios. Auto-Deploy Off confirmado por el propietario; no se modifica durante la revisión.
 - PWA física y video pendientes. Chrome a tamaño móvil no demuestra instalación.
 - CRUD/autenticación requieren servidor. El shell offline no incluye productos privados ni cola de sincronización.
 - Logout offline no puede invalidar inmediatamente una cookie HttpOnly en el servidor. El bloqueo depende de conservar almacenamiento local; sin él solo dura en memoria.
@@ -13,4 +13,4 @@
 - La fecha pasada del proveedor se muestra, pero no existe una política de máximo envejecimiento. El reloj UTC del servidor debe ser correcto.
 - No se garantiza distribución privada del servidor solo por compartir el APK en privado.
 
-Prioridades posteriores: aceptación en dispositivo, ensayo HTTPS real y restauración remota; después invitaciones/gestión de cuenta, exportación por lotes, migraciones y monitoreo operativo según necesidades confirmadas.
+Prioridades de cierre: adjuntar evidencias manuales y video si lo exige la rúbrica, autorizar commit y etiqueta preparados y entregar el ZIP por un canal privado. Persistencia remota duradera, recuperación completa, invitaciones, gestión de cuenta, exportación por lotes, migraciones y monitoreo operativo requieren trabajo posterior. No se contrata ningún servicio para resolverlos automáticamente.

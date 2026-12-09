@@ -12,4 +12,4 @@
 | Contactos/archivos amplios | No declarados | No solicitados | No necesarios |
 | Backup Android automático | allowBackup=false | No aplica | Evitar copia automática de datos de sesión |
 
-El manifiesto de la aplicación declara únicamente INTERNET. No se solicitan permisos peligrosos en runtime. El selector de documentos concede acceso al archivo elegido; no se persiste un permiso de acceso general. Inspección del manifiesto fuente realizada; revisar manifiesto fusionado y diálogos reales después de compilar.
+El manifiesto compilado del APK Release fue revisado mediante aapt2 y declara únicamente INTERNET; no es solo inspección del archivo fuente. No se solicitan permisos peligrosos en runtime. El selector concede acceso al archivo elegido; no se persiste acceso general. Los diálogos físicos y cancelación de selectores deben documentarse en el acta manual del propietario; no se inventan capturas.

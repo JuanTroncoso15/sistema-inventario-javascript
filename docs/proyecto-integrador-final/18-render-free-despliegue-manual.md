@@ -1,5 +1,7 @@
 # Render Free: despliegue manual de 2.1.2
 
+**Estado actualizado:** el propietario informó despliegue Live del commit 897d92d y duración de 39.7 segundos (dato del panel reportado por él). Posteriormente se verificó /health 2.1.2 y se ejecutaron 14 comprobaciones HTTPS reales con datos ficticios, todas aprobadas. Ver [informe remoto](resultados/remote-qa-2.1.2.json) y [guía Release vigente](19-verificacion-remota-y-apk-release.md). Las referencias a health 2.1.1 y despliegue pendiente más abajo describen el estado previo, no el resultado final.
+
 ## Autorización y configuración confirmadas por el propietario
 
 | Campo | Valor |

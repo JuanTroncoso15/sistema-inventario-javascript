@@ -1,5 +1,7 @@
 # Generación de APK Debug y Release firmado
 
+Actualización final: Java 17 y SDK disponibles, servidor 2.1.2 y APK Release firmado generado por el propietario. Se verificaron firma v2, paquete, versión 2.1.2/20102, no depurable y permiso INTERNET. El texto de herramientas faltantes es histórico. Ver [verificación del APK](resultados/revision-final/apk-verificacion.json), [guía reproducible](19-verificacion-remota-y-apk-release.md) e [informe final](20-informe-final.md).
+
 Estado: proyecto preparado, sin APK generado. No se detectaron java, javac, adb ni gradle en PATH, ni Android Studio/SDK en sus rutas habituales. `android/gradlew.bat --version` falló por ausencia de JAVA_HOME/java. La búsqueda no demuestra que no existan instalaciones en rutas personalizadas.
 
 ## Preparar herramientas personalmente

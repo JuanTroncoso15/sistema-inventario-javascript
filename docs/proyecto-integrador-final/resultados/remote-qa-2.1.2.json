@@ -1,0 +1,85 @@
+{
+  "startedAt": "2026-12-09T17:37:44.000Z",
+  "url": "https://sistema-inventario-javascript.onrender.com",
+  "scope": "API HTTPS real y recursos PWA; no prueba instalación Android ni persistencia tras reinicio.",
+  "checks": [
+    {
+      "name": "health 2.1.2 por HTTPS",
+      "passed": true
+    },
+    {
+      "name": "acceso anónimo rechazado",
+      "passed": true
+    },
+    {
+      "name": "registro ficticio y cookie segura",
+      "passed": true
+    },
+    {
+      "name": "login inválido rechazado y login válido",
+      "passed": true
+    },
+    {
+      "name": "CSRF y origen no autorizado rechazados",
+      "passed": true
+    },
+    {
+      "name": "validaciones de producto en servidor",
+      "passed": true
+    },
+    {
+      "name": "alta y consulta de producto ficticio",
+      "passed": true
+    },
+    {
+      "name": "aislamiento entre dos usuarios",
+      "passed": true
+    },
+    {
+      "name": "modificación y exportación desde SQLite",
+      "passed": true
+    },
+    {
+      "name": "restauración JSON de datos ficticios en otra cuenta",
+      "passed": true
+    },
+    {
+      "name": "Frankfurter real desde Render",
+      "passed": true
+    },
+    {
+      "name": "manifiesto y shell PWA 2.1.2",
+      "passed": true
+    },
+    {
+      "name": "baja únicamente de productos creados por esta prueba",
+      "passed": true
+    },
+    {
+      "name": "logout invalida sesión",
+      "passed": true
+    }
+  ],
+  "testAccountsCreated": 2,
+  "credentialsPersisted": false,
+  "health": {
+    "status": "ok",
+    "version": "2.1.2",
+    "uptimeSeconds": 168
+  },
+  "exchange": {
+    "base": "MXN",
+    "currency": "USD",
+    "rate": 0.050416,
+    "date": "2026-12-09",
+    "provider": "Frankfurter"
+  },
+  "cleanup": {
+    "productsNotConfirmedDeleted": 0,
+    "sessionRevocationFailures": 0
+  },
+  "testAccountsRemain": 2,
+  "accountDeletionAvailable": false,
+  "finishedAt": "2026-12-09T17:37:57.067Z",
+  "success": true
+}

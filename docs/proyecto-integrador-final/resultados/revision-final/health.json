@@ -1,0 +1,11 @@
+{
+  "verifiedAt": "2026-12-09T18:17:00.509Z",
+  "url": "https://sistema-inventario-javascript.onrender.com/health",
+  "http": 200,
+  "health": {
+    "status": "ok",
+    "version": "2.1.2",
+    "uptimeSeconds": 1326
+  },
+  "planAndAutoDeploy": "Free y Off confirmados por el propietario; no se altero la configuracion del servicio."
+}

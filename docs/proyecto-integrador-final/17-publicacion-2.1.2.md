@@ -1,5 +1,7 @@
 # Publicación y despliegue 2.1.2
 
+**Actualización de autorización:** el propietario confirmó Render Free, DB_PATH=/tmp/inventario.sqlite, sin disco/Shell/SSH y Auto-Deploy Off. Aceptó la posible pérdida de usuarios/productos exclusivamente ficticios y autorizó desplegar exactamente 897d92d sin respaldo remoto completo. Esta decisión sustituye la condición previa de respaldo para esta demostración. Ver [procedimiento Free vigente](18-render-free-despliegue-manual.md). Las instrucciones Shell de abajo son históricas y no pueden ejecutarse en este servicio Free.
+
 El propietario autorizó commits, actualización de GitHub y despliegue del servicio existente, con respaldo previo, conservación de datos y sin contratar servicios. No se crean ni amplían planes/discos. Este documento registra preparación y condiciones; no declara un despliegue exitoso sin evidencia.
 
 ## Estado al iniciar

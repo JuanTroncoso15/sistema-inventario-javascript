@@ -21,5 +21,6 @@ Preparación sobre 2.1.1. Publicación de GitHub y despliegue del servicio exist
 15. [Resultados y conclusiones](15-resultados.md)
 16. [Capturas pendientes](16-capturas-pendientes.md)
 17. [Publicación, respaldo remoto y evidencia 2.1.2](17-publicacion-2.1.2.md)
+18. [Render Free: autorización, límites y despliegue manual](18-render-free-despliegue-manual.md)
 
 Las evidencias nuevas están en `resultados/`. Las carpetas anteriores de U3 conservan resultados históricos, no certifican esta versión. Los resultados registran el commit base y el hecho de que se probó un árbol modificado sin commit final.

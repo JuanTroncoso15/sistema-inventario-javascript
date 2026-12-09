@@ -1,0 +1,1 @@
+Paquete PWA ejecutable preparado en artifacts/mobile-pwa. No es un APK ni prueba de instalación en un dispositivo.

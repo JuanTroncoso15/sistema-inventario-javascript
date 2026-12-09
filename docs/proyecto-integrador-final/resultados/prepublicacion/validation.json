@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-09T17:05:21.381Z",
+  "node": "v24.21.0",
+  "platform": "win32",
+  "commit": "0a295844f491c5d6b4f577ef00e59607d555bf97",
+  "steps": [
+    {
+      "name": "publicación",
+      "exitCode": 0,
+      "durationMs": 1394.939
+    },
+    {
+      "name": "lockfile",
+      "exitCode": 0,
+      "durationMs": 147.397
+    },
+    {
+      "name": "sintaxis",
+      "exitCode": 0,
+      "durationMs": 2558.095
+    },
+    {
+      "name": "pruebas",
+      "exitCode": 0,
+      "durationMs": 40240.817
+    },
+    {
+      "name": "pruebas producción",
+      "exitCode": 0,
+      "durationMs": 30579.289
+    },
+    {
+      "name": "smoke HTTP/PWA",
+      "exitCode": 0,
+      "durationMs": 476.575
+    },
+    {
+      "name": "paquete PWA",
+      "exitCode": 0,
+      "durationMs": 676.841
+    }
+  ],
+  "success": true
+}

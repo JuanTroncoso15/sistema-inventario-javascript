@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-09T17:01:16.821Z",
+  "tools": {
+    "java": false,
+    "javac": false,
+    "adb": false,
+    "gradle": false
+  },
+  "javaHomeConfigured": false,
+  "androidHomeConfigured": false,
+  "wrapperExitCode": 9009,
+  "wrapperSha256": "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f",
+  "remoteUrlConfigured": false,
+  "apkGeneratedByThisCheck": false,
+  "scope": "Detección en PATH y entorno; no descarta instalaciones en rutas personalizadas. No instala, compila ni firma."
+}

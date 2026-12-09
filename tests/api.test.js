@@ -70,8 +70,9 @@ test('importación atómica, repetible y sin sobreescrituras',async t=>{
 test('sesiones caducadas y límite de intentos',async t=>{
   const {client,db}=await fixture(t);const c=client();await c('/api/auth/register','POST',credentials());
   db.prepare('UPDATE sessions SET expires=0').run();assert.equal((await c('/api/products')).status,401);
-  for(let i=0;i<14;i++) await c('/api/auth/login','POST',credentials());
-  assert.equal((await c('/api/auth/login','POST',credentials())).status,429);
+  const invalid=credentials();
+  for(let i=0;i<15;i++) assert.equal((await c('/api/auth/login','POST',invalid)).status,401);
+  assert.equal((await c('/api/auth/login','POST',invalid)).status,429);
 });
 test('contrato externo y caché con doble explícito de pruebas',async t=>{
   let calls=0;const {client}=await fixture(t,{fetchImpl:async(url)=>{assert.equal(url,'https://api.frankfurter.dev/v2/rate/mxn/usd');calls++;return {ok:true,json:async()=>({base:'MXN',quote:'USD',date:'2026-11-05',rate:0.05})};}});

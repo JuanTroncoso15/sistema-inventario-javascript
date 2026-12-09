@@ -41,6 +41,7 @@
   }
   function resetForm() { form.reset(); state.editingId = null; submitButton.textContent = 'Guardar producto'; $('#cancel-edit').classList.add('hidden'); }
   function signedOut() {
+    window.clearTimeout(showToast.timeoutId); toast.textContent = ''; toast.className = 'toast'; searchInput.value = '';
     state.user = null; state.products = []; state.rate = null; api.clearSession(); resetForm(); refreshView();
     $('#inventory-panel').hidden = true; $('#account-panel').hidden = true; $('#auth-panel').hidden = false;
     $('#account-email').textContent = ''; $('#migration-status').textContent = ''; $('#exchange-status').textContent = 'Todavía no se ha consultado una tasa.';
@@ -104,7 +105,22 @@
   });
   searchInput.addEventListener('input',renderTable); $('#cancel-edit').addEventListener('click',resetForm);
   $('#reload-products').addEventListener('click',() => run(async () => { await loadProducts(); message('Inventario actualizado.'); },'Consultando inventario…'));
-  $('#logout').addEventListener('click',() => run(async () => { await api.request('/auth/logout','POST',{}); signedOut(); message('Sesión cerrada.'); },'Cerrando sesión…'));
+  $('#logout').addEventListener('click',() => run(async () => {
+    api.lockSession(); signedOut();
+    try { await api.revokeLockedSession(); message('Sesión cerrada en este dispositivo y en el servidor.'); }
+    catch { message('Sesión bloqueada en este dispositivo. La revocación del servidor queda pendiente de recuperar conexión.',true); }
+  },'Cerrando sesión…'));
+  function downloadJson(raw,filename) {
+    if(window.InventoryNativeDownload) { window.InventoryNativeDownload.postMessage(JSON.stringify({raw,filename})); return; }
+    const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+    const a=document.createElement('a'); a.href=url; a.download=filename; a.click();
+    window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  $('#export-products').addEventListener('click',()=>run(async()=>{
+    const products=await api.request('/products/export');
+    downloadJson(JSON.stringify(products,null,2),'inventario-respaldo.json');
+    message('Respaldo del inventario actual descargado desde el servidor.');
+  },'Preparando respaldo del inventario…'));
   $('#import-local').addEventListener('click',() => run(async () => {
     const result = await api.request('/products/import','POST',{products:localCopy()});
     state.products = result.products; refreshView();
@@ -128,7 +144,7 @@
   $('#export-local').addEventListener('click',() => {
     try {
       const raw = localStorage.getItem(storage.STORAGE_KEY) || '[]';
-      const url = URL.createObjectURL(new Blob([raw],{type:'application/json'})); const a = document.createElement('a'); a.href = url; a.download = 'inventario-local-respaldo.json'; a.click(); window.setTimeout(() => URL.revokeObjectURL(url),1000);
+      downloadJson(raw,'inventario-local-respaldo.json');
     } catch (e) { message(e.message,true); }
   });
   $('#exchange-refresh').addEventListener('click',() => run(async () => {
@@ -139,8 +155,11 @@
   window.addEventListener('session-expired',() => { signedOut(); message('La sesión caducó. Inicia sesión de nuevo.',true); });
   window.addEventListener('offline',() => message('Sin conexión. No se guardarán cambios hasta recuperar el servidor.',true));
   window.addEventListener('online',() => message('Conexión de red recuperada. Actualiza el inventario para verificar el servidor.'));
+  window.addEventListener('online',()=>{ if(api.isLocked()) run(async()=>{await api.revokeLockedSession(); message('Revocación pendiente completada. Inicia sesión para continuar.');},'Revocando sesión pendiente…'); });
+  window.addEventListener('storage',event=>{if(event.key==='inventario.session-locked' && event.newValue==='true') {signedOut(); message('Sesión bloqueada desde otra ventana.');}});
   refreshView();
   run(async () => {
+    if(api.isLocked()) { signedOut(); try {await api.revokeLockedSession(); message('Sesión bloqueada. Inicia sesión para continuar.');} catch {message('Sesión bloqueada localmente. Revocación pendiente de conexión.',true);} return; }
     try {
       const result = await api.request('/auth/me'); state.user = result.user;
       $('#auth-panel').hidden = true; $('#account-panel').hidden = false; $('#inventory-panel').hidden = false;

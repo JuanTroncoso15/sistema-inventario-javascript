@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-09T06:20:10.953Z",
+  "version": "2.1.2",
+  "browser": "Chrome headless real",
+  "checks": [
+    "registro",
+    "migración conserva copia local",
+    "alta",
+    "edición",
+    "exportación SQLite descargada y contenido verificado",
+    "búsqueda vacía",
+    "Frankfurter real",
+    "sin desbordamiento a 390px",
+    "manifest sin errores",
+    "service worker activo",
+    "error de conexión",
+    "shell abre sin conexión",
+    "recuperación y restauración de sesión",
+    "eliminación",
+    "logout offline limpia vista",
+    "bloqueo persiste tras recarga offline",
+    "revocación remota al recuperar red verificada con 401"
+  ],
+  "screenshots": [
+    "inventario-desktop.png",
+    "inventario-mobile.png",
+    "error-conexion.png",
+    "logout-offline.png"
+  ],
+  "physicalMobileInstall": "pendiente"
+}

@@ -31,15 +31,16 @@ test('interfaz → API → SQLite: acceso, migración, CRUD, búsqueda y salida 
   const base=`http://127.0.0.1:${server.address().port}`, {elements,document}=dom();
   const $=id=>elements.get('#'+id);
   const original=JSON.stringify([{id:1,nombre:'Copia local',precio:40,cantidad:2,categoria:'General',fechaRegistro:'2026-10-01'}]);
-  const local=new Map([['inventario.productos',original]]),events=new Map();let cookie='',online=true;
-  const context=vm.createContext({document,console,Intl,Event,AbortSignal,localStorage:{getItem:k=>local.get(k)??null,setItem:(k,v)=>local.set(k,v)},
+  const local=new Map([['inventario.productos',original]]),events=new Map(),downloads=[];let cookie='',online=true;
+  const context=vm.createContext({document,console,Intl,Event,AbortSignal,InventoryNativeDownload:{postMessage:raw=>downloads.push(JSON.parse(raw))},localStorage:{getItem:k=>local.get(k)??null,setItem:(k,v)=>local.set(k,v),removeItem:k=>local.delete(k)},
     FormData:class {constructor(form){this.data=form.data;} [Symbol.iterator](){return Object.entries(this.data)[Symbol.iterator]();}},
     fetch:async(url,options={})=>{if(!online) throw Error('offline');const r=await fetch(base+url,{...options,headers:{...options.headers,Cookie:cookie}});if(r.headers.get('set-cookie'))cookie=r.headers.get('set-cookie').split(';')[0];return r;},
     setTimeout:()=>0,clearTimeout(){},addEventListener:(name,fn)=>events.set(name,fn),dispatchEvent:e=>events.get(e.type)?.(e)
   });context.window=context;
   for(const file of ['inventario','storage','api','app']) vm.runInContext(fs.readFileSync(`src/js/${file}.js`,'utf8'),context);
   await idle(document);assert.match($('connection-status').textContent,/Inicia sesión/);
-  $('auth-form').data={email:randomBytes(8).toString('hex')+'@example.test',password:randomBytes(20).toString('hex')};
+  const account={email:randomBytes(8).toString('hex')+'@example.test',password:randomBytes(20).toString('hex')};
+  $('auth-form').data=account;
   $('auth-form').fire('submit',{submitter:{value:'register'}});await idle(document);
   assert.equal($('inventory-panel').hidden,false);assert.match($('product-table-body').innerHTML,/vacío/);
   $('import-local').fire('click');await idle(document);assert.match($('product-table-body').innerHTML,/Copia local/);
@@ -63,8 +64,19 @@ test('interfaz → API → SQLite: acceso, migración, CRUD, búsqueda y salida 
   assert.equal($('total-products').textContent,2);assert.match($('product-table-body').innerHTML,/Desde archivo/);
   $('import-file').files=[{size:3,text:async()=>'{x'}];$('import-file').fire('change',{target:$('import-file')});await idle(document);
   assert.match($('connection-status').textContent,/JSON válido/);assert.equal($('total-products').textContent,2);
+  $('export-products').fire('click');await idle(document);
+  assert.equal(downloads.length,1);assert.equal(downloads[0].filename,'inventario-respaldo.json');
+  assert.equal(JSON.parse(downloads[0].raw).length,2);
   $('logout').fire('click');await idle(document);assert.equal($('inventory-panel').hidden,true);assert.equal($('auth-panel').hidden,false);
   assert.doesNotMatch($('product-table-body').innerHTML,/Copia local/);
+  $('auth-form').data=account;$('auth-form').fire('submit',{submitter:{value:'login'}});await idle(document);
+  online=false;$('logout').fire('click');await idle(document);
+  assert.equal($('inventory-panel').hidden,true);assert.equal(local.get('inventario.session-locked'),'true');
+  assert.equal($('toast').textContent,'');assert.equal($('search-input').value,'');
+  assert.doesNotMatch($('product-table-body').innerHTML,/Desde archivo/);
+  assert.match($('connection-status').textContent,/pendiente/);
+  online=true;events.get('online')();await idle(document);
+  assert.equal((await fetch(base+'/api/products',{headers:{Cookie:cookie}})).status,401);
 });
 test('cliente API informa errores HTTP, JSON inválido y fallo de conexión',async()=>{
   const context=vm.createContext({AbortSignal,Event,dispatchEvent(){}});context.window=context;

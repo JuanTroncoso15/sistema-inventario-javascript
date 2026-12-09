@@ -1,0 +1,199 @@
+{"event":"http","route":"products","method":"GET","status":401,"durationMs":13.079}
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":685.995}
+{"event":"http","route":"products","method":"POST","status":403,"durationMs":1.513}
+{"event":"http","route":"products","method":"POST","status":403,"durationMs":1.042}
+{"event":"http","route":"auth","method":"GET","status":200,"durationMs":1.589}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":1.647}
+{"event":"http","route":"products","method":"GET","status":401,"durationMs":1.228}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":860.067}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":689.845}
+{"event":"http","route":"auth","method":"POST","status":409,"durationMs":2.582}
+✔ registro, hash, login, cookie, CSRF y cierre de sesión (2617.371ms)
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":544.843}
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":512.048}
+{"event":"http","route":"products","method":"POST","status":201,"durationMs":1.646}
+{"event":"http","route":"products","method":"GET","status":200,"durationMs":0.822}
+{"event":"http","route":"products","method":"GET","status":200,"durationMs":0.986}
+{"event":"http","route":"products","method":"GET","status":404,"durationMs":0.925}
+{"event":"http","route":"products","method":"PUT","status":404,"durationMs":0.803}
+{"event":"http","route":"products","method":"DELETE","status":404,"durationMs":0.691}
+{"event":"http","route":"products","method":"PUT","status":200,"durationMs":1.279}
+{"event":"http","route":"products","method":"DELETE","status":200,"durationMs":0.972}
+{"event":"http","route":"products","method":"GET","status":200,"durationMs":0.759}
+✔ CRUD real y aislamiento entre propietarios (1126.7549ms)
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":640.106}
+{"event":"http","route":"products","method":"POST","status":400,"durationMs":1.775}
+{"event":"http","route":"products","method":"POST","status":400,"durationMs":1.162}
+{"event":"http","route":"products","method":"POST","status":400,"durationMs":1.794}
+{"event":"http","route":"products","method":"POST","status":400,"durationMs":1.255}
+{"event":"http","route":"products","method":"POST","status":400,"durationMs":1.351}
+{"event":"http","route":"products","method":"POST","status":400,"durationMs":1.649}
+{"event":"http","route":"products","method":"POST","status":400,"durationMs":1.273}
+{"event":"http","route":"products","method":"POST","status":400,"durationMs":1.35}
+{"event":"http","route":"products","method":"POST","status":201,"durationMs":1.183}
+{"event":"http","route":"products","method":"POST","status":400,"durationMs":1.892}
+{"event":"http","route":"products","method":"POST","status":201,"durationMs":1.345}
+{"event":"http","route":"products","method":"GET","status":200,"durationMs":0.776}
+✔ validaciones, duplicados y consultas parametrizadas (702.4433ms)
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":540.68}
+{"event":"http","route":"products","method":"POST","status":200,"durationMs":2.13}
+{"event":"http","route":"products","method":"POST","status":200,"durationMs":1.252}
+{"event":"http","route":"products","method":"POST","status":400,"durationMs":2.58}
+{"event":"http","route":"products","method":"GET","status":200,"durationMs":1.186}
+✔ importación atómica, repetible y sin sobreescrituras (579.9007ms)
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":609.208}
+{"event":"http","route":"products","method":"GET","status":401,"durationMs":1.358}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":416.058}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":347.47}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":669.003}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":527.417}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":444.28}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":564.899}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":458.148}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":410.366}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":405.825}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":395.532}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":420.04}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":546.639}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":715.846}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":489.4}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":505.502}
+{"event":"http","route":"auth","method":"POST","status":429,"durationMs":1.367}
+✔ sesiones caducadas y límite de intentos (8000.4005ms)
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":532.66}
+{"event":"http","route":"exchange","method":"GET","status":200,"durationMs":1.274}
+{"event":"http","route":"exchange","method":"GET","status":200,"durationMs":0.464}
+✔ contrato externo y caché con doble explícito de pruebas (553.6282ms)
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":540.554}
+{"event":"http","route":"exchange","method":"GET","status":502,"durationMs":2.052}
+✔ fallo externo no se presenta como tasa real (559.5807ms)
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":542.902}
+{"event":"http","route":"products","method":"POST","status":201,"durationMs":2.97}
+✔ SQLite conserva productos y sesiones al reiniciar (617.6123ms)
+{"event":"http","route":"static","method":"GET","status":200,"durationMs":5.592}
+{"event":"http","route":"static","method":"GET","status":200,"durationMs":2.631}
+{"event":"http","route":"static","method":"GET","status":200,"durationMs":3.425}
+{"event":"http","route":"static","method":"GET","status":200,"durationMs":2.764}
+{"event":"http","route":"static","method":"GET","status":200,"durationMs":2.857}
+{"event":"http","route":"static","method":"GET","status":200,"durationMs":4.197}
+{"event":"http","route":"static","method":"GET","status":200,"durationMs":2.938}
+{"event":"http","route":"static","method":"GET","status":403,"durationMs":0.804}
+{"event":"http","route":"static","method":"GET","status":404,"durationMs":1.22}
+✔ archivos públicos y bloqueo de lectura fuera de src (56.1237ms)
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":550.574}
+{"event":"http","route":"products","method":"POST","status":400,"durationMs":1.248}
+{"event":"http","route":"products","method":"POST","status":415,"durationMs":0.835}
+{"event":"http","route":"products","method":"POST","status":413,"durationMs":1.806}
+✔ rechazo de JSON inválido, cuerpos grandes y formato incorrecto (577.2103ms)
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":541.884}
+{"event":"http","route":"exchange","method":"GET","status":502,"durationMs":1.492}
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":792.474}
+{"event":"http","route":"exchange","method":"GET","status":502,"durationMs":1.232}
+✔ respuesta externa inválida o no exitosa produce 502 (1371.9643ms)
+{"event":"http","route":"products","method":"GET","status":401,"durationMs":13.199}
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":666.483}
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":698.715}
+{"event":"http","route":"products","method":"POST","status":201,"durationMs":4.526}
+{"event":"http","route":"products","method":"PUT","status":200,"durationMs":3.154}
+{"event":"http","route":"products","method":"GET","status":200,"durationMs":1.969}
+{"event":"http","route":"products","method":"GET","status":200,"durationMs":1.281}
+{"event":"http","route":"products","method":"POST","status":200,"durationMs":2.742}
+{"event":"http","route":"products","method":"GET","status":200,"durationMs":1.554}
+{"event":"http","route":"products","method":"DELETE","status":200,"durationMs":1.703}
+{"event":"http","route":"products","method":"GET","status":200,"durationMs":1.441}
+✔ exportación privada refleja SQLite y permite restaurar en otra cuenta ficticia (1740.2454ms)
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":682.292}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":566.653}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":526.134}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":629.429}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":527.012}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":707.443}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":424.502}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":371.696}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":566.158}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":596.003}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":424.553}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":574.076}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":432.148}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":442.524}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":409.392}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":403.118}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":392.812}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":490.44}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":739.914}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":465.366}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":531.378}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":479.301}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":531.688}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":549.636}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":540.819}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":542.379}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":551.096}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":772.326}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":430.529}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":430.194}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":409.37}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":377.381}
+{"event":"http","route":"auth","method":"POST","status":429,"durationMs":1.025}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":453.992}
+{"event":"http","route":"auth","method":"POST","status":429,"durationMs":2.089}
+✔ éxitos y cuentas distintas no agotan el límite por cuenta; cabeceras de proxy no confiables se ignoran (17114.1581ms)
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":390.493}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":398.117}
+{"event":"http","route":"auth","method":"POST","status":401,"durationMs":402.308}
+✔ solo proxy explícito y X-Real-IP válido separan límites de red (1210.766ms)
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":369.173}
+{"event":"http","route":"exchange","method":"GET","status":502,"durationMs":1.359}
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":385.318}
+{"event":"http","route":"exchange","method":"GET","status":502,"durationMs":0.903}
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":426.925}
+{"event":"http","route":"exchange","method":"GET","status":200,"durationMs":0.783}
+✔ Frankfurter rechaza fechas imposibles y futuras; acepta fecha anterior al fin de semana (1221.212ms)
+✔ bloqueo offline persiste tras recarga, revoca antes de login y conserva CSRF (10.0124ms)
+✔ producción exige transporte seguro y emite cookie Secure con configuración de proxy HTTPS (471.1074ms)
+✔ respaldo SQLite detenido restaura cuenta y productos ficticios sin tocar data real (532.5418ms)
+{"event":"http","route":"auth","method":"GET","status":401,"durationMs":12.492}
+{"event":"http","route":"auth","method":"POST","status":201,"durationMs":717.827}
+{"event":"http","route":"products","method":"GET","status":200,"durationMs":2.035}
+{"event":"http","route":"products","method":"POST","status":200,"durationMs":16.827}
+{"event":"http","route":"products","method":"POST","status":200,"durationMs":6.331}
+{"event":"http","route":"products","method":"POST","status":201,"durationMs":9.063}
+{"event":"http","route":"products","method":"PUT","status":200,"durationMs":3.534}
+{"event":"http","route":"products","method":"GET","status":200,"durationMs":1.241}
+{"event":"http","route":"products","method":"DELETE","status":200,"durationMs":1.631}
+{"event":"http","route":"products","method":"POST","status":200,"durationMs":2.933}
+{"event":"http","route":"products","method":"GET","status":200,"durationMs":1.178}
+{"event":"http","route":"auth","method":"GET","status":200,"durationMs":0.827}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":0.848}
+{"event":"http","route":"auth","method":"GET","status":401,"durationMs":0.722}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":734.26}
+{"event":"http","route":"products","method":"GET","status":200,"durationMs":0.867}
+{"event":"http","route":"auth","method":"GET","status":200,"durationMs":0.862}
+{"event":"http","route":"auth","method":"POST","status":200,"durationMs":0.986}
+{"event":"http","route":"products","method":"GET","status":401,"durationMs":0.766}
+✔ interfaz → API → SQLite: acceso, migración, CRUD, búsqueda y salida sin pérdida local (2205.8979ms)
+✔ cliente API informa errores HTTP, JSON inválido y fallo de conexión (8.8296ms)
+✔ service worker excluye API privada y ofrece shell sin conexión (5.6769ms)
+✔ manifest móvil e iconos PNG corresponden a sus dimensiones (9.1127ms)
+✔ debe agregar un producto con datos válidos (11.0224ms)
+✔ debe eliminar un producto por su id (0.8644ms)
+✔ debe actualizar un producto existente (1.5738ms)
+✔ debe calcular correctamente el valor total del inventario (1.2958ms)
+✔ no debe aceptar cantidades negativas (2.7291ms)
+✔ no debe aceptar precios negativos (0.8708ms)
+✔ debe permitir buscar productos por nombre o categoría (2.2026ms)
+✔ debe identificar productos con pocas existencias (1.0063ms)
+✔ health consulta SQLite; métricas y logs no revelan secretos (268.4639ms)
+{"event":"http","route":"static","method":"GET","status":200,"durationMs":8.657}
+{"event":"http","route":"static","method":"GET","status":200,"durationMs":1.637}
+{"event":"http","route":"static","method":"GET","status":404,"durationMs":2.397}
+{"event":"http","route":"products","method":"GET","status":401,"durationMs":0.843}
+✔ caché estática conserva el contenido y no almacena rutas privadas (74.5524ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22633.8417

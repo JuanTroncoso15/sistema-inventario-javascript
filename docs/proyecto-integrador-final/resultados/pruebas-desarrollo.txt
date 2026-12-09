@@ -1,0 +1,40 @@
+✔ registro, hash, login, cookie, CSRF y cierre de sesión (1838.3354ms)
+✔ CRUD real y aislamiento entre propietarios (4562.648ms)
+✔ validaciones, duplicados y consultas parametrizadas (3657.8442ms)
+✔ importación atómica, repetible y sin sobreescrituras (2662.8116ms)
+✔ sesiones caducadas y límite de intentos (9105.2513ms)
+✔ contrato externo y caché con doble explícito de pruebas (347.132ms)
+✔ fallo externo no se presenta como tasa real (382.335ms)
+✔ SQLite conserva productos y sesiones al reiniciar (410.7861ms)
+✔ archivos públicos y bloqueo de lectura fuera de src (35.7175ms)
+✔ rechazo de JSON inválido, cuerpos grandes y formato incorrecto (363.002ms)
+✔ respuesta externa inválida o no exitosa produce 502 (695.9569ms)
+✔ exportación privada refleja SQLite y permite restaurar en otra cuenta ficticia (1492.2409ms)
+✔ éxitos y cuentas distintas no agotan el límite por cuenta; cabeceras de proxy no confiables se ignoran (29639.1461ms)
+✔ solo proxy explícito y X-Real-IP válido separan límites de red (7658.721ms)
+✔ Frankfurter rechaza fechas imposibles y futuras; acepta fecha anterior al fin de semana (1938.0839ms)
+✔ bloqueo offline persiste tras recarga, revoca antes de login y conserva CSRF (12.7071ms)
+✔ producción exige transporte seguro y emite cookie Secure con configuración de proxy HTTPS (480.6726ms)
+✔ respaldo SQLite detenido restaura cuenta y productos ficticios sin tocar data real (521.0756ms)
+✔ interfaz → API → SQLite: acceso, migración, CRUD, búsqueda y salida sin pérdida local (1576.3722ms)
+✔ cliente API informa errores HTTP, JSON inválido y fallo de conexión (4.0693ms)
+✔ service worker excluye API privada y ofrece shell sin conexión (2.8218ms)
+✔ manifest móvil e iconos PNG corresponden a sus dimensiones (3.1374ms)
+✔ debe agregar un producto con datos válidos (8.294ms)
+✔ debe eliminar un producto por su id (0.8874ms)
+✔ debe actualizar un producto existente (1.2899ms)
+✔ debe calcular correctamente el valor total del inventario (0.6941ms)
+✔ no debe aceptar cantidades negativas (1.8921ms)
+✔ no debe aceptar precios negativos (0.8895ms)
+✔ debe permitir buscar productos por nombre o categoría (1.151ms)
+✔ debe identificar productos con pocas existencias (0.8245ms)
+✔ health consulta SQLite; métricas y logs no revelan secretos (260.2098ms)
+✔ caché estática conserva el contenido y no almacena rutas privadas (66.0981ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42094.0847

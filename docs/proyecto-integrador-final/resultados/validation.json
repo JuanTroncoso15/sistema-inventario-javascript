@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-09T16:59:56.172Z",
+  "version": "2.1.2",
+  "node": "v24.21.0",
+  "baseCommit": "0a295844f491c5d6b4f577ef00e59607d555bf97",
+  "scope": "Árbol local modificado, sin commit final; pruebas con SQLite en memoria/temporal. Producción simula proxy HTTPS: no valida TLS remoto.",
+  "steps": [
+    {
+      "name": "sintaxis",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "lockfile",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "privacidad",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "pruebas-desarrollo",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "pruebas-produccion",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "smoke",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "frankfurter-real",
+      "exitCode": 1,
+      "passed": false
+    },
+    {
+      "name": "paquete-pwa",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "android-preflight",
+      "exitCode": 0,
+      "passed": true
+    }
+  ],
+  "wrapperSha256": "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f",
+  "android": {
+    "status": "pendiente",
+    "reason": "Consultar android-tools.json y android-wrapper.txt. Este ejecutor no compila, firma ni prueba APK; URL HTTPS pendiente de confirmación."
+  },
+  "success": false
+}

@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-09T17:07:27.719Z",
+  "url": "https://sistema-inventario-javascript.onrender.com/health",
+  "http": 200,
+  "health": {
+    "status": "ok",
+    "version": "2.1.1",
+    "uptimeSeconds": 1513
+  },
+  "hsts": true,
+  "cacheControl": "no-store"
+}

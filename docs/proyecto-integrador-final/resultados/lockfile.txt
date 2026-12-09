@@ -1,0 +1,1 @@
+package.json y lockfile coherentes; cero dependencias externas.

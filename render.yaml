@@ -1,4 +1,5 @@
-# Preparación solamente: no crear servicios sin autorización del propietario.
+# Referencia del servicio existente. No aplicar como Blueprint ni crear/cambiar
+# plan o disco: esta entrega solo autoriza desplegar sin contratar servicios.
 services:
   - type: web
     name: sistema-inventario

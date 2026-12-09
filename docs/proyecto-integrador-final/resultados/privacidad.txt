@@ -1,0 +1,7 @@
+{
+  "status": "ok",
+  "workingTreeFiles": 163,
+  "historicalBlobs": 266,
+  "ignoredProbes": 9,
+  "scope": "archivos Git y nuevos no ignorados e historial local; patrones conocidos, sin garantía exhaustiva"
+}

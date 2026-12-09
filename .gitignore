@@ -67,4 +67,11 @@ temp/
 *.bak
 *.backup
 backups/
+*.jks
+*.keystore
+keystore.properties
+android/local.properties
+android/.gradle/
+android/**/build/
+.gradle-home/
 respaldo*/

@@ -1,0 +1,53 @@
+
+<PROYECTO>>if "Windows_NT" == "Windows_NT" setlocal
+
+<PROYECTO>>set DIRNAME=<PROYECTO>\android\
+
+<PROYECTO>>if "<PROYECTO>\android\" == "" set DIRNAME=.
+
+<PROYECTO>>set APP_BASE_NAME=gradlew
+
+<PROYECTO>>set APP_HOME=<PROYECTO>\android\
+
+<PROYECTO>>for %i in ("<PROYECTO>\android\") do set APP_HOME=%~fi
+
+<PROYECTO>>set APP_HOME=<PROYECTO>\android\
+
+<PROYECTO>>set DEFAULT_JVM_OPTS=-Dfile.encoding=UTF-8 "-Xmx64m" "-Xms64m"
+
+<PROYECTO>>if defined JAVA_HOME goto findJavaFromJavaHome
+
+<PROYECTO>>set JAVA_EXE=java.exe
+
+<PROYECTO>>java.exe -version  1>NUL 2>&1
+
+<PROYECTO>>if 9009 EQU 0 goto execute
+
+<PROYECTO>>echo.  1>&2
+
+<PROYECTO>>echo ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.  1>&2
+
+<PROYECTO>>echo.  1>&2
+
+<PROYECTO>>echo Please set the JAVA_HOME variable in your environment to match the  1>&2
+
+<PROYECTO>>echo location of your Java installation.  1>&2
+
+<PROYECTO>>goto fail
+
+<PROYECTO>>rem Set variable GRADLE_EXIT_CONSOLE if you need the _script_ return code instead of
+
+<PROYECTO>>rem the _cmd.exe /c_ return code!
+
+<PROYECTO>>set EXIT_CODE=9009
+
+<PROYECTO>>if 9009 EQU 0 set EXIT_CODE=1
+
+<PROYECTO>>if not "" == "" exit 9009
+
+<PROYECTO>>exit /b 9009
+
+ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
+
+Please set the JAVA_HOME variable in your environment to match the
+location of your Java installation.

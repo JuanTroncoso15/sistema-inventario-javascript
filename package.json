@@ -1,6 +1,6 @@
 {
   "name": "sistema-inventario-javascript",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "private": true,
   "description": "Inventario con API REST, SQLite, autenticación y PWA instalable en Node.js 24",
   "scripts": {

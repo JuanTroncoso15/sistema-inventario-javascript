@@ -1,6 +1,7 @@
 ﻿const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const { isIP } = require('node:net');
 const { DatabaseSync } = require('node:sqlite');
 const { randomBytes, createHash, scrypt, timingSafeEqual } = require('node:crypto');
 const { promisify } = require('node:util');
@@ -9,7 +10,9 @@ const scryptAsync = promisify(scrypt);
 const derive = (password, salt, length) => scryptAsync(password, salt, length, { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 });
 const digest = value => createHash('sha256').update(value).digest('hex');
 class ApiError extends Error { constructor(status, message) { super(message); this.status = status; } }
-function createApp({ dbPath = process.env.DB_PATH || path.join(__dirname, 'data/inventario.sqlite'), fetchImpl = fetch, sessionMs = 28800000, cacheStatic = process.env.NODE_ENV === 'production', logger = entry => { if(process.env.NODE_ENV === 'production') console.log(JSON.stringify(entry)); } } = {}) {
+function createApp({ dbPath = process.env.DB_PATH || path.join(__dirname, 'data/inventario.sqlite'), fetchImpl = fetch, now = Date.now, trustedProxyIps = (process.env.TRUSTED_PROXY_IPS || '').split(',').map(v=>v.trim()).filter(Boolean), sessionMs = 28800000, cacheStatic = process.env.NODE_ENV === 'production', logger = entry => { if(process.env.NODE_ENV === 'production') console.log(JSON.stringify(entry)); } } = {}) {
+  if (Boolean(process.env.TLS_CERT_PATH) !== Boolean(process.env.TLS_KEY_PATH)) throw new Error('Se requieren TLS_CERT_PATH y TLS_KEY_PATH juntos.');
+  if (process.env.NODE_ENV === 'production' && process.env.COOKIE_SECURE !== 'true' && !process.env.TLS_CERT_PATH) throw new Error('Producción requiere HTTPS y cookies Secure.');
   if (dbPath !== ':memory:') fs.mkdirSync(path.dirname(dbPath), { recursive: true });
   const db = new DatabaseSync(dbPath);
   db.exec(`PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;
@@ -34,13 +37,11 @@ function createApp({ dbPath = process.env.DB_PATH || path.join(__dirname, 'data/
     ratePending=(async()=>{ try {
       const r=await fetchImpl('https://api.frankfurter.dev/v2/rate/mxn/usd',{signal:AbortSignal.timeout(6000)});
       if(!r.ok) throw Error(); const v=await r.json();
-      if(v.base!=='MXN' || v.quote!=='USD' || !/^\d{4}-\d{2}-\d{2}$/.test(v.date) || !Number.isFinite(v.rate) || v.rate<=0) throw Error();
+      if(v.base!=='MXN' || v.quote!=='USD' || typeof v.date!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(v.date) || !Number.isFinite(Date.parse(v.date)) || new Date(v.date).toISOString().slice(0,10)!==v.date || v.date>new Date(now()).toISOString().slice(0,10) || !Number.isFinite(v.rate) || v.rate<=0) throw Error();
       const data={base:'MXN',currency:'USD',rate:v.rate,date:v.date,provider:'Frankfurter'};
       rateCache={data,saved:Date.now()}; return data;
     } catch { throw new ApiError(502,'No se pudo consultar Frankfurter. Intenta más tarde.'); } finally { ratePending=null; } })(); return ratePending;
   }
-  if (Boolean(process.env.TLS_CERT_PATH) !== Boolean(process.env.TLS_KEY_PATH)) throw new Error('Se requieren TLS_CERT_PATH y TLS_KEY_PATH juntos.');
-  if (process.env.NODE_ENV === 'production' && process.env.COOKIE_SECURE !== 'true' && !process.env.TLS_CERT_PATH) throw new Error('Producción requiere HTTPS y cookies Secure.');
   const transport = process.env.TLS_CERT_PATH ? require('node:https') : http;
   const tlsOptions = process.env.TLS_CERT_PATH ? { cert: fs.readFileSync(process.env.TLS_CERT_PATH), key: fs.readFileSync(process.env.TLS_KEY_PATH) } : {};
   const started=performance.now();
@@ -93,9 +94,15 @@ function createApp({ dbPath = process.env.DB_PATH || path.join(__dirname, 'data/
       if(['/api/auth/register','/api/auth/login'].includes(url.pathname) && req.method==='POST') {
         const data=await body(req); const email=typeof data.email==='string'?data.email.trim().toLowerCase():'';
         if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||typeof data.password!=='string'||data.password.length<12||data.password.length>128) throw new ApiError(400,'Correo válido y contraseña de 12 a 128 caracteres requeridos.');
-        db.prepare('DELETE FROM attempts WHERE expires<=?').run(Date.now()); const key=req.socket.remoteAddress;
-        if(db.prepare('SELECT count FROM attempts WHERE key=?').get(key)?.count>=15) throw new ApiError(429,'Demasiados intentos. Espera 15 minutos.');
-        db.prepare('INSERT INTO attempts VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=count+1').run(key,Date.now()+900000);
+        db.prepare('DELETE FROM attempts WHERE expires<=?').run(Date.now());
+        // Solo proxies explícitos pueden proporcionar UNA IP saneada en X-Real-IP.
+        const peer=req.socket.remoteAddress, forwarded=req.headers['x-real-ip'];
+        const ip=trustedProxyIps.includes(peer) && typeof forwarded==='string' && isIP(forwarded) ? forwarded : peer;
+        const accountKey='account:'+digest(email), networkKey='network:'+digest(ip);
+        const attempt=(key,limit)=>{if(db.prepare('SELECT count FROM attempts WHERE key=?').get(key)?.count>=limit) throw new ApiError(429,'Demasiados intentos. Espera 15 minutos.');};
+        const increment=key=>db.prepare('INSERT INTO attempts VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=count+1').run(key,Date.now()+900000);
+        attempt(networkKey,300); increment(networkKey);
+        attempt(accountKey,15); increment(accountKey);
         const user=db.prepare('SELECT * FROM users WHERE email=?').get(email); let uid;
         if(url.pathname.endsWith('register')) {
           if(user) throw new ApiError(409,'No se pudo registrar ese correo.');
@@ -105,6 +112,7 @@ function createApp({ dbPath = process.env.DB_PATH || path.join(__dirname, 'data/
           const hash=await derive(data.password,user?.salt||'invalid-user-salt',64);
           if(!user||!timingSafeEqual(hash,Buffer.from(user.hash,'hex'))) throw new ApiError(401,'Credenciales incorrectas.'); uid=user.id;
         }
+        db.prepare('DELETE FROM attempts WHERE key=?').run(accountKey);
         if(session) db.prepare('DELETE FROM sessions WHERE token=?').run(session.token);
         const token=randomBytes(32).toString('hex'),csrf=randomBytes(32).toString('hex');
         db.prepare('INSERT INTO sessions VALUES(?,?,?,?)').run(digest(token),uid,csrf,Date.now()+sessionMs);
@@ -113,6 +121,10 @@ function createApp({ dbPath = process.env.DB_PATH || path.join(__dirname, 'data/
       if(!session) throw new ApiError(401,'Inicia sesión para continuar.');
       if(write&&req.headers['x-csrf-token']!==session.csrf) throw new ApiError(403,'Token CSRF inválido.');
       const uid=session.user_id;
+      if(url.pathname==='/api/products/export'&&req.method==='GET') {
+        res.setHeader('Content-Disposition','attachment; filename="inventario-respaldo.json"');
+        return json(200,products(uid));
+      }
       if(url.pathname==='/api/auth/me'&&req.method==='GET') return json(200,{user:{id:uid,email:session.email},csrf:session.csrf});
       if(url.pathname==='/api/auth/logout'&&req.method==='POST') {db.prepare('DELETE FROM sessions WHERE token=?').run(session.token);cookie('',0);return json(200,{message:'Sesión cerrada.'});}
       if(url.pathname==='/api/exchange-rate'&&req.method==='GET') return json(200,await exchange());

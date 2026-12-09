@@ -1,106 +1,77 @@
-﻿# Sistema de Inventario — Segunda entrega
+﻿# Sistema de Inventario — Proyecto Integrador Final DMI
 
-Aplicación de Desarrollo Móvil Integral con HTML5, CSS3, JavaScript y **Node.js 24**. Usa HTTP/HTTPS nativo, API REST real, SQLite (`node:sqlite`) y sesiones de servidor. No requiere instalar Express ni otros paquetes.
+Versión preparada **2.1.2**, sobre la base 2.1.1. Aplicación HTML/CSS/JavaScript con Node.js 24, SQLite, API REST, autenticación por sesión y PWA. Incluye un proyecto Android WebView que reutiliza el servidor HTTPS; no duplica la API ni la base de datos.
 
-## Ejecutar
+## Ejecutar y verificar
 
 ```powershell
 node --version
 node server.js
 ```
 
-Abrir **http://localhost:8080**. Registrar una cuenta con correo válido y contraseña de 12 a 128 caracteres. No hay usuarios ni contraseñas predeterminadas. El servidor escucha únicamente en el equipo local de forma predeterminada.
+Abrir http://localhost:8080. Registrar una cuenta ficticia con contraseña de 12 a 128 caracteres. No hay usuarios predeterminados ni dependencias npm que instalar para el servidor.
 
-También puedes usar `npm.cmd start` en PowerShell. `npm.cmd` evita el bloqueo de `npm.ps1` sin modificar la política de ejecución. No es necesario ejecutar `npm install`.
+```powershell
+npm.cmd test
+npm.cmd run check
+node scripts/check-package.js
+node scripts/validate-final.js
+```
+
+La suite tiene **33 pruebas**: las 25 existentes, siete de correcciones y una de respaldo consistente con WAL. La validación final ejecuta desarrollo/producción con bases ficticias, sintaxis, lockfile, privacidad, smoke, Frankfurter real y empaquetado PWA. Produce logs en `artifacts/proyecto-integrador-final/` y copias en `docs/proyecto-integrador-final/resultados/`. La consulta externa depende de Internet. Las pruebas de producción representan el backend detrás de un proxy HTTPS; no certifican TLS remoto.
 
 ## Funcionalidades
 
-- Registro, inicio y cierre de sesión; inventario privado por cuenta.
-- CRUD persistente en SQLite, búsqueda por nombre/categoría, estadísticas y alertas de pocas existencias.
-- Validaciones compartidas en cliente y servidor; contraseñas con scrypt, cookies HttpOnly y CSRF.
-- Importación explícita de localStorage y archivos JSON, con transacción y detección de reintentos. La copia local original permanece intacta.
-- Respaldo descargable de los datos locales del navegador.
-- Valor del inventario en USD mediante consulta real a Frankfurter; tasa y fecha visibles.
-- Estados de carga, éxito, inventario vacío, error y desconexión.
-- PWA con manifiesto, iconos y service worker. Se prepara como aplicación instalable; la instalación física debe verificarse en el teléfono.
+- Registro, login, logout, sesión expirable e inventario privado por cuenta.
+- Alta, consulta, edición y baja; búsqueda, totales y alertas de existencias bajas.
+- Validación compartida, consultas SQL parametrizadas, scrypt, cookies HttpOnly y CSRF.
+- Importación de JSON/localStorage con transacción y detección de reintentos.
+- Descarga del **inventario actual desde SQLite**, más un botón separado para conservar la copia local anterior.
+- Tasa MXN/USD de Frankfurter, con fecha, proveedor, timeout y errores explícitos; rechaza fechas imposibles o futuras en UTC.
+- Estados de carga, éxito, vacío, error y desconexión.
+- Logout sin red limpia la vista y bloquea restauración local; revoca la sesión del servidor al recuperar conexión o antes de otro login. La revocación remota no es instantánea sin red.
+- PWA con shell público offline; autenticación y CRUD requieren servidor.
 
-## Conservar los datos de la primera entrega
+## Datos y configuración
 
-1. Abre el mismo navegador y origen que usabas antes: normalmente `http://localhost:8080`. Cambiar a `127.0.0.1`, HTTPS u otro puerto cambia el almacenamiento local.
-2. Inicia sesión y descarga **Respaldo local JSON**.
-3. Pulsa **Importar copia local a esta cuenta**. Se asignan nuevos IDs de servidor; se mantienen nombre, categoría, precio, cantidad y fecha válida.
-4. Comprueba los registros. Repetir el mismo respaldo no duplica registros importados.
-5. Para otro origen/dispositivo, usa **Importar respaldo JSON a esta cuenta** con el archivo descargado.
+La ejecución normal crea `data/inventario.sqlite`, excluida de Git. Las pruebas usan memoria o carpetas temporales. No borrar data para reiniciar el sistema.
 
-Un conflicto de nombres o dato inválido cancela todo el lote, sin sobrescribir ni borrar. Revisa una copia del JSON y vuelve a intentar. Máximo 500 productos por lote y 250 KB en el selector de archivos. Las nuevas operaciones se guardan en el servidor, no en localStorage.
+| Variable | Uso |
+|---|---|
+| HOST / PORT | Escucha; por defecto 127.0.0.1:8080 |
+| DB_PATH | SQLite privado; en Render debe usar disco persistente |
+| NODE_ENV=production | Activa configuración de producción |
+| COOKIE_SECURE=true | Cookie Secure detrás de proxy HTTPS confiable; no crea TLS |
+| TLS_CERT_PATH / TLS_KEY_PATH | HTTPS nativo con certificado y clave válidos |
+| TRUSTED_PROXY_IPS | IPs exactas autorizadas a suministrar X-Real-IP; vacío por defecto |
 
-## Verificación
+Node no carga .env automáticamente: usar `node --env-file=.env server.js` si se prepara uno local a partir de .env.example. No versionar secretos. El límite de autenticación usa 15 intentos por cuenta con reinicio tras éxito y un techo adicional de 300 solicitudes por IP en 15 minutos. Detrás de un proxy, el techo puede compartirse: revisar [seguridad](docs/proyecto-integrador-final/07-seguridad-privacidad.md) antes de confiar en cabeceras.
+
+Para respaldo completo, detener el servidor y copiar data completa a una ubicación privada. Restaurar primero en otra ruta y verificar integridad/login/productos. La exportación JSON contiene productos, no cuentas, hashes ni sesiones. Máximo de importación: 500 productos, cuerpo 256 KiB y selector 250 KB; dividir respaldos mayores. La copia local heredada nunca se elimina automáticamente.
+
+## PWA y Android
 
 ```powershell
-npm.cmd run check
-npm.cmd test
-node scripts/check-package.js
-npm.cmd run test:external
 npm.cmd run mobile:package
 ```
 
-`test` no necesita Internet: conserva las 8 pruebas originales y añade 15 (23 en total). Los dobles del proveedor solo se usan en pruebas y están identificados. `test:external` sí consulta Frankfurter mediante la API local con una cuenta temporal en memoria. No imprime credenciales. La disponibilidad de un tercero puede causar fallos en esa comprobación.
+Genera `artifacts/mobile-pwa/`: servidor y PWA ejecutables con Node 24, sin datos ni claves. **No es un APK**. Instalar la PWA en teléfono requiere origen HTTPS confiable y acceso al servidor; ver [instalación](docs/proyecto-integrador-final/13-instalacion-actualizacion.md).
 
-Verificación opcional en Chrome instalado: `node scripts/browser-check.js` (configura `CHROME_PATH` si no está en la ubicación predeterminada de Windows). Usa Chrome sin ventana visible con una cuenta temporal y SQLite en memoria; genera capturas y resultados en `artifacts/browser-qa/`. Los perfiles temporales quedan en esa carpeta ignorada por Git. La prueba consulta Frankfurter real y requiere Internet; no forma parte de la suite determinista de CI.
+El proyecto nativo está en `android/`. Usa únicamente INTERNET y selectores de documentos, mantiene cookies del mismo origen y no desactiva CSRF. Capacitor se evaluó; se eligió WebView directo para conservar el origen HTTPS sin introducir cookies entre orígenes ni usar server.url de desarrollo como Release. Ver [arquitectura](docs/proyecto-integrador-final/05-arquitectura.md).
 
-## Base de datos y configuración
+URL confirmada: https://sistema-inventario-javascript.onrender.com, configurable mediante `INVENTORY_URL`. Su health previo a esta publicación declara 2.1.1; falta verificar 2.1.2 después de un despliegue con respaldo. Se verificaron Java 17 y SDK instalados y metadata del APK Debug 2.1.2-debug/20102. El usuario informó instalación y pruebas en Motorola Edge 50 Fusion. Release firmado aún no acreditado. Seguir [procedimiento Debug y Release](docs/proyecto-integrador-final/11-apk-release.md); las claves permanecen fuera del repositorio.
 
-La primera ejecución crea `data/inventario.sqlite`; queda excluida de Git junto a sesiones, respaldos SQLite y certificados. No la borres para reiniciar la aplicación. Para respaldar, detén el servidor con Ctrl+C y copia la carpeta `data` a una ubicación privada. No subas ese respaldo a GitHub.
+## Entrega y evidencia
 
-Variables opcionales de entorno (Node no carga archivos `.env` automáticamente):
+- [Documentación final completa](docs/proyecto-integrador-final/README.md).
+- [Matriz de pruebas](docs/proyecto-integrador-final/09-pruebas.md) y [resultados prepublicación](docs/proyecto-integrador-final/resultados/prepublicacion/validation.json).
+- [Distribución interna propuesta](docs/proyecto-integrador-final/12-distribucion-interna.md).
+- [Limitaciones](docs/proyecto-integrador-final/14-limitaciones.md) y [capturas pendientes](docs/proyecto-integrador-final/16-capturas-pendientes.md).
 
-| Variable | Uso |
-| --- | --- |
-| `PORT` | Puerto; predeterminado 8080 |
-| `HOST` | Interfaz de escucha; predeterminada `127.0.0.1` |
-| `DB_PATH` | Ruta privada del archivo SQLite |
-| `TLS_CERT_PATH`, `TLS_KEY_PATH` | Certificado y clave PEM para HTTPS nativo; se requieren ambos |
-| `COOKIE_SECURE=true` | Cookies Secure cuando HTTPS termina en un proxy confiable |
-| `NODE_ENV=production` | Exige TLS nativo o configuración de cookie Secure para proxy HTTPS |
+Publicación y despliegue del servicio existente autorizados, sin contratar servicios. Falta acreditar respaldo remoto, configuración real del disco/DB_PATH y despliegue final; no actualizar la rama desplegada antes del respaldo. Ver [procedimiento y capturas de publicación](docs/proyecto-integrador-final/17-publicacion-2.1.2.md). También faltan Release firmado y evidencia física de PWA.
 
-No incluyas valores de claves, contraseñas o cookies en capturas o comandos compartidos.
+GitHub Actions valida Linux/Windows en `.github/workflows/ci.yml`, con pruebas en desarrollo y producción simulada. La preparación se publica en release/2.1.2 para CI; proyecto-final-u3 permanece como rama de despliegue prevista hasta confirmar respaldo y configuración real. render.yaml es una referencia: no aplicarlo como Blueprint para crear servicios o planes.
 
-## Versión móvil
+## Historial conservado
 
-La rúbrica acepta una **PWA instalada**. Se eligió esta opción para reutilizar el proyecto sin instalar dependencias. `npm.cmd run mobile:package` prepara `artifacts/mobile-pwa/`, ejecutable con Node.js 24. Es un paquete de servidor y PWA, no un APK. El teléfono necesita HTTPS confiable y acceso al servidor, o conexión local por USB con herramientas Android ya disponibles. Ver [procedimiento móvil](docs/version-movil.md).
-
-No se ha realizado ni se afirma una instalación física desde esta sesión. La web responsiva por sí sola no demuestra una aplicación instalada.
-
-## Documentación de entrega
-
-- [Documento técnico y API REST](docs/segunda-entrega.md)
-- [Versión móvil y evidencias de instalación](docs/version-movil.md)
-- [Diagnóstico de npm ECONNRESET](docs/diagnostico-npm.md)
-- [Guion en inglés, 5 a 8 minutos](docs/demo-script-en.md)
-- [Matriz de validación y evidencias pendientes](docs/resultados-y-evidencias.md)
-- [Documento de la primera entrega, conservado](docs/entregable-semana-1.md)
-
-## Integración continua y Git
-
-GitHub Actions configura Node.js 24 en Linux y Windows, verifica sintaxis y lockfile, ejecuta pruebas sin instalar dependencias y genera un artefacto PWA sin datos privados. La ejecución remota del workflow actualizado está pendiente de un push autorizado.
-
-Rama de trabajo: `entrega-2`. Respaldo anterior: `respaldo-entrega-1`. No se ha hecho push ni publicación.
-
-Repositorio: https://github.com/JuanTroncoso15/sistema-inventario-javascript
-
-## Proyecto final U3
-
-La rama `proyecto-final-u3` prepara la versión de producto 2.1.0 con 25 pruebas,
-health, monitoreo, caché de producción y configuración persistente para Render.
-La información anterior describe la segunda entrega y se conserva como historial.
-Consulta el [documento final](docs/proyecto-final-u3/04-documento-final.md),
-la [matriz de requisitos](docs/proyecto-final-u3/09-estado-de-requisitos.md),
-el [manual de despliegue](docs/proyecto-final-u3/07-manual-de-despliegue.md)
-y el [informe de trabajo](docs/proyecto-final-u3/10-informe-codex.md).
-Publiqué las ramas autorizadas en GitHub y validé CI en Linux/Windows; no desplegué
-servicios ni publiqué etiquetas. Continúo 2.0.0 con mejoras compatibles y documento
-los hitos académicos 1.0.0/1.0.1 en CHANGELOG.
-La [revisión vigente](docs/proyecto-final-u3/11-revision-y-publicacion.md) incluye
-comandos exactos de publicación, límites de privacidad y resultados Lighthouse reales.
-Ejecuta `npm.cmd run validate` para la misma secuencia usada por CI.
-Consulta los [resultados remotos y enlaces de capturas](docs/proyecto-final-u3/12-resultados-github-actions.md).
+Los documentos de [segunda entrega](docs/segunda-entrega.md), [versión móvil anterior](docs/version-movil.md), [diagnóstico npm](docs/diagnostico-npm.md), [primera entrega](docs/entregable-semana-1.md) y [U3](docs/proyecto-final-u3/04-documento-final.md) se conservan como antecedentes. Sus versiones, fechas, conteos y estados de publicación son históricos. Los resultados vigentes se identifican en la carpeta del Proyecto Integrador Final.

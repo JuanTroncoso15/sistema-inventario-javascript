@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+def configuredUrl = providers.gradleProperty('inventoryUrl').orElse(providers.environmentVariable('INVENTORY_URL')).getOrElse('')
+if (!configuredUrl.matches('https://[a-zA-Z0-9.-]+(:[0-9]+)?/?') || configuredUrl.contains('example.')) {
+    throw new GradleException('Define INVENTORY_URL con el origen HTTPS real, sin ruta, credenciales ni parámetros.')
+}
+def keys = ['INVENTORY_KEYSTORE','INVENTORY_STORE_PASSWORD','INVENTORY_KEY_ALIAS','INVENTORY_KEY_PASSWORD']
+def signingReady = keys.every { System.getenv(it) }
+if (gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') } && !signingReady) {
+    throw new GradleException('Release requiere las cuatro variables privadas de firma; no se generará un APK sin firmar.')
+}
+android {
+    namespace 'mx.edu.dmi.inventario'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'mx.edu.dmi.inventario'
+        minSdk 26
+        targetSdk 35
+        versionCode 20102
+        versionName '2.1.2'
+        buildConfigField 'String', 'INVENTORY_URL', '"' + configuredUrl.replaceAll('/$', '') + '/"'
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        release {
+            if (signingReady) {
+                storeFile file(System.getenv('INVENTORY_KEYSTORE'))
+                storePassword System.getenv('INVENTORY_STORE_PASSWORD')
+                keyAlias System.getenv('INVENTORY_KEY_ALIAS')
+                keyPassword System.getenv('INVENTORY_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.debug'; versionNameSuffix '-debug' }
+        release { signingConfig signingConfigs.release; debuggable false; minifyEnabled false }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

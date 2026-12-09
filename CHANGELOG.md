@@ -1,37 +1,27 @@
-# Historial de cambios
+﻿# Historial de cambios
 
-## 2.1.0 — Preparación vigente U3 (sin publicar)
+## 2.1.2 — Proyecto Integrador Final DMI, preparación local
 
-Continúo la línea de producto 2.0.0: health, monitoreo y caché son mejoras
-compatibles. Uso 2.1.0 en package, lockfile, /health y futura etiqueta v2.1.0.
-La rúbrica académica «liberación inicial 1.0.0 / actualización 1.0.1» se documenta
-como hitos de entrega, asociados al producto 2.1.0 / futura 2.1.1. No reduzco
-la versión del producto al integrar con main. Debo validar esta equivalencia con
-el profesor si exige literalmente otra numeración en la aplicación.
+- Exportación privada del inventario actual desde SQLite; conserva respaldo local heredado.
+- Autenticación limitada por cuenta y techo de red separado; confianza de proxy explícita con X-Real-IP validada.
+- Logout sin red con limpieza inmediata, bloqueo local persistente y revocación diferida con CSRF.
+- Frankfurter valida calendario y rechaza fechas futuras según UTC; conserva fecha visible y errores.
+- Caché PWA actualizada a 2.1.2 sin almacenar respuestas privadas.
+- Proyecto Android WebView de un origen HTTPS configurable, permisos mínimos, selectores de documentos y firma Release mediante entorno privado.
+- Gradle Wrapper 8.13 verificado por SHA-256; APK todavía no generado por falta de Java/SDK y URL definitiva.
+- Siete pruebas nuevas y ampliación de interfaz; 32 pruebas en desarrollo y producción, según resultados registrados.
+- Documentación final, procedimientos de firma, distribución interna y evidencias pendientes en docs/proyecto-integrador-final.
 
-- Agrego revisión de archivos privados y blobs históricos antes de empaquetar.
-- Unifico validaciones locales/CI con evidencia y salida no exitosa ante fallos.
-- Limito permisos, duración y concurrencia de GitHub Actions.
-- Resuelvo la ejecución de Chrome al separar el sandbox de la sesión.
-- Preparo auditoría Lighthouse aislada y PDF universitarios mediante Chrome.
+Publicación de repositorio y despliegue 2.1.2 autorizados posteriormente. Se añade respaldo SQLite consistente con WAL, prueba de no sobrescritura y CI en desarrollo/producción (33 pruebas). El estado verificable de publicación se registra en docs/proyecto-integrador-final/17-publicacion-2.1.2.md; no se declara despliegue ni Release firmado exitosos antes de comprobarlos.
 
-Conservo la etiqueta local v1.0.0-u3 como referencia histórica; no debe publicarse.
-No publico ni reutilizo etiquetas de versiones anteriores.
+## 2.1.1 — Versión base auditada
 
-## 1.0.0 — Preparación académica anterior (sustituida por 2.1.0)
+El historial local registra actualización de versión y renovación de caché PWA en el commit 0a29584. Esta es la base de las correcciones del Proyecto Integrador Final.
 
-Esta rama utiliza la versión inicial solicitada por la materia. Su base ya se
-identificaba como 2.0.0; conservo ese historial y no presento este cambio como
-una actualización semántica de 2.0.0. Antes de integrar con otras ramas debo
-acordar la numeración definitiva.
+## 2.1.0 — Preparación U3 anterior
 
-- Conservo autenticación, CRUD, búsqueda, estadísticas, SQLite y PWA.
-- Agrego disponibilidad con SQLite, registros HTTP sanitizados y métricas internas.
-- Agrego caché estática de producción limitada a 2 MiB; se renueva al reiniciar.
-- Preparo Render con disco persistente y despliegue condicionado a CI.
-- Incorporo pruebas de monitoreo, carga local y documentación U3.
+Continuó la línea 2.0.0 con health, monitoreo, caché de producción, revisión de privacidad, validación CI, evidencias locales y configuración persistente para Render. La documentación U3 conserva los resultados y publicaciones autorizadas de aquel trabajo. La etiqueta local v2.1.0 se conserva; no se mueve ni se publica aquí.
 
-## 1.0.1 — Pendiente de publicación y validación
+## Hitos académicos anteriores
 
-No liberada. Después de autorizar y validar 1.0.0, realizaré un cambio real,
-actualizaré ambos archivos de versión, ejecutaré CI y comprobaré persistencia.
+Los nombres académicos 1.0.0/1.0.1 documentados en U3 no sustituyen la versión de producto 2.x. La etiqueta v1.0.0-u3 se conserva como referencia histórica. Cualquier equivalencia exigida por la rúbrica debe confirmarse con el docente; no se fabrican versiones publicadas ni fechas.

@@ -1,0 +1,5 @@
+{
+  "checkedAt": "2026-12-09T17:07:27.290Z",
+  "exitCode": 0,
+  "output": "{\n  \"verified\": \"API local → Frankfurter REAL\",\n  \"base\": \"MXN\",\n  \"currency\": \"USD\",\n  \"rate\": 0.050416,\n  \"date\": \"2026-12-09\",\n  \"provider\": \"Frankfurter\"\n}\n"
+}
